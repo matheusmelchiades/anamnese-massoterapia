@@ -114,6 +114,11 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 .pg em{font-style:normal;font-weight:700}
 .pg u{justify-self:center;width:14px;height:14px;border-radius:50%;border:2px solid var(--chip)}
 .pg u.on{border:5px solid var(--ac)}
+.lf{display:grid;gap:14px}
+.lf label{display:grid;gap:6px}.lf .lab{margin:0}
+.fi{display:flex;align-items:center;gap:10px;border:2px solid var(--chip);border-radius:12px;padding:0 14px;height:50px;background:#fff;color:var(--mut)}
+.fi svg{color:var(--euc);flex:none}.fi em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px;color:var(--euc)}
+.fg{justify-self:end;margin-top:-6px;font-weight:700;font-size:14px;color:var(--euc)}
 .note{max-width:1240px;margin:0 auto;padding:30px 20px 50px;color:var(--pgmut);font-size:15px}
 .next{max-width:1240px;margin:40px auto 0;padding:0 20px}
 .next ol{padding-left:22px;max-width:70ch}
@@ -160,10 +165,13 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 <h3 style="font-size:26px">Anamnese Massoterapia</h3><p class="mut" style="margin:8px 0 32px">Suas fichas de anamnese organizadas num lugar só.</p>
 <div class="btn o" style="background:#fff"><svg width="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6z"/></svg>Continuar com Google</div>
 <div style="display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:700;margin:24px 0 20px"><i style="flex:1;height:1px;background:var(--line)"></i>ou com e-mail<i style="flex:1;height:1px;background:var(--line)"></i></div>
-<div class="lab">E-mail</div><div class="inp">voce@email.com</div>
-<div class="lab">Senha</div><div class="inp">••••••••</div>
-<div class="btn" style="margin-top:8px">Entrar</div>
-<p class="mut" style="text-align:center;font-size:14px;margin:22px 0 0">Esqueci minha senha · <b style="color:var(--euc)">Criar conta</b></p>
+<div class="lf">
+<label><span class="lab">E-mail</span><span class="fi"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>voce@email.com</span></label>
+<label><span class="lab">Senha</span><span class="fi"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>••••••••<em>Mostrar</em></span></label>
+<span class="fg">Esqueci minha senha</span>
+<div class="btn">Entrar</div>
+</div>
+<p class="mut" style="text-align:center;font-size:14px;margin:24px 0 0">Ainda não tem conta? <b style="color:var(--euc)">Criar conta</b></p>
 </div></div></div>
 <figcaption><b>3. Login e cadastro</b>Google em primeiro, para entrar com um toque; e-mail e senha como alternativa. No cadastro, o profissional escolhe o endereço da sua página.</figcaption></figure>
 
