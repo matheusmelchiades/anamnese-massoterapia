@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anamnese Massoterapia, melhorias</title>
+<meta name="claude:search" content="Propostas de melhorias para um app de fichas de anamnese de massoterapia, em telas de celular: retomar ficha salva, alerta de contraindicações antes da sessão, ficha curta de retorno, histórico do cliente com evolução das dores, modelos de perguntas e termo LGPD editável. Verde sálvia e pêssego.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pg:light-dark(#efeae3,#141816);--pgink:light-dark(#26302c,#ece7e1);--pgmut:light-dark(#5f6a65,#b3aca4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--pgink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:34px 20px 6px}
+.top h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.06;margin:0 0 12px}
+.top p{margin:0;color:var(--pgmut);max-width:68ch}
+.flow{max-width:1240px;margin:22px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;font-weight:700;font-size:15px}
+.flow span{background:light-dark(#fff,#222a26);padding:6px 14px;border-radius:999px}
+.flow i{font-style:normal;color:var(--pgmut);align-self:center}
+h2.grp{max-width:1240px;margin:40px auto 0;padding:0 20px;font-size:24px;font-weight:800}
+h2.grp small{display:block;font-size:16px;font-weight:600;color:var(--pgmut)}
+.row{max-width:1240px;margin:0 auto;padding:18px 20px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 24px;align-items:start}
+figure{margin:0}
+figcaption{margin:12px 4px 0;font-size:15px;color:var(--pgmut)}
+figcaption b{display:block;color:var(--pgink);font-size:18px}
+.ph{max-width:340px;margin:0 auto;border-radius:36px;padding:9px;background:#151515;box-shadow:0 16px 36px rgba(0,0,0,.2)}
+/* app screen: always light, the product look */
+.s{--bg:#fbf7f2;--card:#fff;--ink:#26302c;--mut:#5f6a65;--sage:#e4ede7;--euc:#3f6b5c;--peach:#fbe3d4;--ac:#c9683e;--line:#ece4da;--chip:#c9d8cf;
+color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;height:700px;overflow-y:auto;scrollbar-width:none;position:relative;display:flex;flex-direction:column;font-size:15px;line-height:1.45}
+.s::-webkit-scrollbar{display:none}
+.s .in{padding:18px 16px;flex:1}
+.s h3{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.15}
+.s h4{font-size:16px;font-weight:800;margin:18px 0 8px}
+.s .mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px;font-weight:800;background:var(--euc);color:#fff;font-size:16px}
+.btn.o{background:transparent;color:var(--euc);border:2px solid var(--chip)}
+.btn.p{background:var(--ac)}
+.inp{border:2px solid var(--chip);border-radius:12px;padding:12px 14px;background:#fff;margin:0 0 16px;color:var(--mut)}
+.lab{font-weight:700;font-size:14px;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--chip);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;background:#fff}
+.hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}.hs::-webkit-scrollbar{display:none}.hs .chip{flex:none;scroll-snap-align:start;padding:8px 14px;font-size:14px}
+.chip.on{background:var(--euc);border-color:var(--euc);color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.nova{background:var(--peach);color:#8a3f1d}.agend{background:#e3e7fb;color:#33408a}.atend{background:var(--sage);color:var(--euc)}
+.warn{background:#fde8e4;color:#9b2f1f}
+.tabs{order:-1;position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:12px 14px;background:rgba(251,247,242,.94);border-bottom:1px solid var(--line);font-weight:800;color:var(--euc)}
+.tabs .lg{width:30px;height:30px;border-radius:9px;background:var(--sage);display:grid;place-items:center}
+.tabs .sp{flex:1}
+.tabs .mn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sage)}
+.ov{position:absolute;inset:0;background:rgba(20,28,24,.45);z-index:5;display:flex;justify-content:flex-end;border-radius:28px;overflow:hidden}
+.dr{width:78%;background:var(--bg);height:100%;padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+.dr .x{align-self:flex-end;width:40px;height:40px;border-radius:12px;background:var(--sage);display:grid;place-items:center;font-weight:800;color:var(--euc)}
+.dr a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:14px;font-weight:800;font-size:16px;color:var(--ink);text-decoration:none}
+.dr a svg{width:22px;height:22px;color:var(--euc)}
+.dr a.on{background:var(--sage);color:var(--euc)}
+.dr .sep{height:1px;background:var(--line);margin:8px 0}
+.av{width:44px;height:44px;border-radius:50%;background:var(--peach);color:var(--ac);display:grid;place-items:center;font-weight:800;flex:none}
+.hrow{display:flex;align-items:center;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats .card{margin:0;padding:12px 8px;text-align:center}
+.stats b{display:block;font-size:26px;line-height:1.1}
+.stats span{font-size:12px;color:var(--mut);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:5px;height:60px;margin-top:6px}
+.bars i{flex:1;background:var(--chip);border-radius:4px 4px 0 0}
+.bars i:last-child{background:var(--ac)}
+.share{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.qr{width:96px;height:96px;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line)}
+.sbtn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.sbtn div{border-radius:12px;padding:8px 2px;text-align:center;font-size:12px;font-weight:800;background:var(--sage);color:var(--euc)}
+.sbtn div:first-child{background:linear-gradient(135deg,#f9a26c,#d1478c);color:#fff}
+.link{background:var(--sage);border-radius:12px;padding:9px 12px;font-weight:700;color:var(--euc);font-size:13px;display:flex;justify-content:space-between}
+.item{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{flex:1}
+.item b{display:block}
+.item small{color:var(--mut)}
+.srch{display:flex;gap:8px;align-items:center;border:2px solid var(--chip);border-radius:14px;padding:10px 12px;background:#fff;color:var(--mut);margin:10px 0}
+.alert{background:#fde8e4;border-radius:14px;padding:12px;color:#7d2416;font-weight:700;font-size:14px}
+.pain div{display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:center;font-size:13px;font-weight:700;margin:5px 0}
+.pain i{display:block;height:10px;border-radius:5px;background:var(--ac)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw div{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);display:flex;overflow:hidden}
+.sw div i{flex:1}
+.sw div.on{box-shadow:0 0 0 3px var(--ac)}
+.qe{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-weight:700;font-size:14px}
+.qe:first-child{border-top:0}
+.qe .g{color:var(--chip);font-size:18px;letter-spacing:-2px}
+.qe .t{flex:1}
+.qe small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.tg{width:38px;height:22px;border-radius:11px;background:var(--euc);position:relative;flex:none}
+.tg::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.off{background:var(--chip)}.tg.off::after{right:auto;left:3px}
+.hero{background:var(--sage);padding:26px 18px 22px;text-align:center}
+.hero .av{width:84px;height:84px;font-size:30px;margin:0 auto 10px;background:var(--peach)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sage);border-radius:12px;padding:4px;margin:14px 0;font-weight:800;text-align:center;font-size:14px}
+.seg div{padding:8px;border-radius:9px;color:var(--euc)}
+.seg .on{background:#fff}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.acc summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{width:26px;height:26px;border-radius:50%;background:var(--sage);color:var(--euc);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.acc summary small{margin-left:auto;color:var(--mut);font-weight:700}
+.qa{padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.qa .q{color:var(--mut);font-weight:600;font-size:13px}
+.qa .a{font-weight:800;margin-top:2px}
+.qa .a.y{color:#9b2f1f}
+.qa .f{margin-top:6px;background:var(--peach);border-radius:10px;padding:6px 10px;font-size:13px}
+.qa .f b{display:block;font-size:12px;color:#8a3f1d}
+.dots5{display:flex;gap:4px;margin-top:4px}.dots5 i{width:22px;height:8px;border-radius:4px;background:var(--line)}.dots5 i.on{background:var(--ac)}
+.pg{display:grid;grid-template-columns:1fr repeat(3,46px);gap:4px 6px;align-items:center;font-size:13px;padding:10px 14px;border-top:1px solid var(--line)}
+.pg span{text-align:center;color:var(--mut);font-size:11px;font-weight:700}
+.pg em{font-style:normal;font-weight:700}
+.pg u{justify-self:center;width:14px;height:14px;border-radius:50%;border:2px solid var(--chip)}
+.pg u.on{border:5px solid var(--ac)}
+.lf{display:grid;gap:14px}
+.lf label{display:grid;gap:6px}.lf .lab{margin:0}
+.fi{display:flex;align-items:center;gap:10px;border:2px solid var(--chip);border-radius:12px;padding:0 14px;height:50px;background:#fff;color:var(--mut)}
+.fi svg{color:var(--euc);flex:none}.fi em{margin-left:auto;font-style:normal;font-weight:800;font-size:13px;color:var(--euc)}
+.fg{justify-self:end;margin-top:-6px;font-weight:700;font-size:14px;color:var(--euc)}
+.note{max-width:1240px;margin:0 auto;padding:30px 20px 50px;color:var(--pgmut);font-size:15px}
+.next{max-width:1240px;margin:40px auto 0;padding:0 20px}
+.next ol{padding-left:22px;max-width:70ch}
+.next li{margin-bottom:6px}
+</style><style>
+.tl{position:relative;padding-left:18px}.tl::before{content:"";position:absolute;left:5px;top:6px;bottom:6px;width:2px;background:var(--line)}
+.tl .ev{position:relative;margin-bottom:12px}.tl .ev::before{content:"";position:absolute;left:-18px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--euc);border:2px solid #fff}
+.tl .ev.r::before{background:var(--ac)}
+.ln{width:100%;height:120px}
+.pack{display:flex;gap:12px;align-items:center}
+.pack .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:22px;flex:none}
+.big{font-size:40px;font-weight:800;line-height:1}
+.contra{border:2px solid #e8a09a;background:#fff6f4;border-radius:18px;padding:14px}
+.contra h5{margin:0 0 8px;font-size:16px;color:#9b2f1f}
+.contra li{margin:6px 0}
+.doc{font-size:13px;line-height:1.55;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;max-height:190px;overflow:hidden;position:relative}
+.doc::after{content:"";position:absolute;left:0;right:0;bottom:0;height:40px;background:linear-gradient(#fff0,#fff)}
+.tb{display:flex;gap:6px;margin-bottom:6px}.tb span{border:1.5px solid var(--chip);border-radius:8px;padding:2px 8px;font-weight:800;font-size:12px;background:#fff}
+.ban{background:var(--sage);border-radius:16px;padding:14px}
+</style></head>
+<body>
+<header class="top">
+<h1>Anamnese Massoterapia: próximas melhorias</h1>
+<p>Seis ideias para depois da primeira versão, desenhadas à parte das telas principais. Mesmo visual: paleta Eucalipto, letra grande e menu ☰ à direita.</p>
+</header>
+
+<h2 class="grp">Para o cliente</h2>
+<section class="row">
+<figure><div class="ph"><div class="s">
+<div class="hero" style="text-align:left;padding:22px 18px"><div class="mut" style="font-weight:700;color:var(--euc)">Studio Equilíbrio · Massoterapia</div><h3 style="font-size:26px;color:var(--euc)">Bem-vinda de volta!</h3></div>
+<div class="in">
+<div class="ban"><b style="font-size:17px">Você parou na Parte 3 de 6</b><div class="mut" style="margin:4px 0 10px">Suas respostas ficaram guardadas neste celular. Quer continuar de onde parou?</div>
+<div class="bars" style="height:10px;display:block;background:#fff;border-radius:5px;margin:0 0 14px"><i style="display:block;height:10px;width:50%;background:var(--ac);border-radius:5px"></i></div>
+<div class="btn p" style="margin-bottom:8px">Continuar minha ficha</div><div class="btn o">Começar do zero</div></div>
+<h4>Ou receba um lembrete</h4>
+<div class="card"><div class="mut" style="font-size:14px;margin-bottom:10px">Mandamos o link para terminar depois, no seu WhatsApp.</div><div class="inp" style="color:var(--ink)">(48) 99999-1234</div><div class="btn o">Me lembrar amanhã</div></div>
+</div></div></div>
+<figcaption><b>1. Retomar ficha</b>Se a pessoa fechar no meio, ao voltar ela continua de onde parou. Também pode pedir um lembrete por WhatsApp para terminar depois.</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="hero" style="text-align:left;padding:22px 18px"><div class="mut" style="font-weight:700;color:var(--euc)">Studio Equilíbrio · Massoterapia</div><h3 style="font-size:24px;color:var(--euc)">Que bom te ver de novo, Marina!</h3><div class="mut">Ficha de retorno · 3 perguntas</div></div>
+<div class="in"><div class="card">
+<div class="lab" style="font-size:16px">Como você se sentiu depois da última sessão?</div>
+<div class="scale" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 16px;text-align:center;font-size:11px;font-weight:700">
+<div class="chip" style="border-radius:12px;padding:8px 0">😣<br>Pior</div><div class="chip" style="border-radius:12px;padding:8px 0">😕<br>Igual</div><div class="chip" style="border-radius:12px;padding:8px 0">🙂<br>Melhor</div><div class="chip on" style="border-radius:12px;padding:8px 0">😊<br>Bem melhor</div><div class="chip" style="border-radius:12px;padding:8px 0">🤩<br>Ótima</div></div>
+<div class="lab" style="font-size:16px">Mudou algo na sua saúde?</div><div class="mut" style="font-size:13px;margin-bottom:8px">Remédio novo, cirurgia, gravidez…</div>
+<div class="chips" style="margin-bottom:16px"><span class="chip" style="padding:9px 16px">Sim</span><span class="chip on" style="padding:9px 16px">✓ Não</span></div>
+<div class="lab" style="font-size:16px">Onde quer focar hoje?</div>
+<div class="chips hs" style="margin-top:8px"><span class="chip on">Pescoço</span><span class="chip on">Ombros</span><span class="chip">Lombar</span><span class="chip">Pernas</span><span class="chip">Cabeça</span></div>
+</div><div class="btn" style="margin-top:6px">Enviar</div>
+<p class="mut" style="text-align:center;font-size:13px;margin-top:10px">Não é a Marina? Preencher ficha completa</p></div></div></div>
+<figcaption><b>2. Ficha de retorno</b>Quem já é cliente responde só 3 perguntas rápidas: como ficou, se algo mudou na saúde e onde quer focar. Se algo mudou, abre a parte de saúde completa.</figcaption></figure>
+</section>
+
+<h2 class="grp">Para o profissional</h2>
+<section class="row">
+<figure><div class="ph"><div class="s"><div class="in">
+<div class="mut" style="font-weight:700;font-size:14px">Hoje · 14:00</div>
+<h3 style="margin:4px 0 12px">Próxima sessão: Marina Alves</h3>
+<div class="contra"><h5>⚠ Cuidados antes de começar</h5><ul style="padding-left:18px;margin:0;font-size:14px">
+<li><b>Pressão alta</b> · toma losartana. Meça a pressão e evite posições com a cabeça baixa.</li>
+<li><b>Cirurgia no joelho direito</b> há 2 anos. Pressão leve na região.</li>
+<li><b>Varizes leves</b> nas pernas. Evite pressão forte e profunda.</li></ul></div>
+<div class="card" style="margin-top:10px;font-size:14px"><b>Sem contraindicação:</b> trombose, coração, gravidez, alergias.</div>
+<div class="card" style="font-size:14px"><b>Foco pedido hoje:</b> pescoço e ombros · toque médio</div>
+<div class="btn" style="margin-bottom:8px">Li, começar sessão</div><div class="btn o">Ver ficha completa</div>
+</div><div class="tabs" data-on="1"></div></div></div>
+<figcaption><b>3. Alerta antes da sessão</b>O app junta tudo o que pede cuidado (pressão alta, trombose, cirurgia recente, gravidez, alergias) num cartão em destaque, com uma dica prática para cada item.</figcaption></figure>
+
+<figure><div class="ph"><div class="s"><div class="in">
+<div class="mut" style="font-weight:700;font-size:14px">← Fichas</div>
+<div class="hrow" style="margin:12px 0"><div class="av" style="width:52px;height:52px;font-size:18px">MA</div><div><h3 style="font-size:20px">Marina Alves</h3><div class="mut">Cliente desde set · 6 sessões</div></div></div>
+<div class="stats"><div class="card"><b>6</b><span>sessões</span></div><div class="card"><b style="color:#2e7d4f">−60%</b><span>dor pescoço</span></div><div class="card"><b>15d</b><span>em média</span></div></div>
+<h4>Evolução das dores</h4>
+<div class="card"><svg class="ln" viewBox="0 0 300 120" preserveAspectRatio="none" id="evo"></svg>
+<div class="hrow" style="gap:14px;font-size:12px;font-weight:700"><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#c9683e"></i> Pescoço</span><span><i style="display:inline-block;width:10px;height:10px;border-radius:50%;background:#3f6b5c"></i> Lombar</span><span class="mut" style="margin-left:auto">set → dez</span></div></div>
+<h4>Histórico</h4>
+<div class="tl">
+<div class="ev r"><b>15/12 · Retorno</b><div class="mut" style="font-size:13px">"Bem melhor" · foco pescoço e ombros</div></div>
+<div class="ev"><b>01/12 · Sessão</b><div class="mut" style="font-size:13px">Anotação: tensão menor no trapézio</div></div>
+<div class="ev r"><b>17/11 · Retorno</b><div class="mut" style="font-size:13px">"Melhor" · começou remédio novo</div></div>
+<div class="ev"><b>10/09 · Primeira ficha</b><div class="mut" style="font-size:13px">Ficha completa</div></div>
+</div>
+</div><div class="tabs" data-on="1"></div></div></div>
+<figcaption><b>4. Histórico do cliente</b>Todas as fichas e sessões numa linha do tempo, com o gráfico de como cada dor mudou ao longo dos meses. Bom para mostrar ao cliente o resultado do tratamento.</figcaption></figure>
+
+<figure><div class="ph"><div class="s"><div class="in">
+<h3>Modelos de ficha</h3><div class="mut" style="margin-bottom:14px">Comece de um modelo pronto e ajuste do seu jeito.</div>
+<div class="card pack"><div class="ic" style="background:var(--sage)">🌿</div><div style="flex:1"><b>Relaxante</b><div class="mut" style="font-size:13px">Sono, estresse, rotina · 18 perguntas</div></div><span class="pill atend">Em uso</span></div>
+<div class="card pack"><div class="ic" style="background:#e3e7fb">🏃</div><div style="flex:1"><b>Esportiva</b><div class="mut" style="font-size:13px">Treinos, lesões, recuperação · 22 perguntas</div></div><span style="font-weight:800;color:var(--euc);font-size:14px">Usar</span></div>
+<div class="card pack"><div class="ic" style="background:var(--peach)">🤰</div><div style="flex:1"><b>Gestantes</b><div class="mut" style="font-size:13px">Semanas, liberação médica, inchaço · 20 perguntas</div></div><span style="font-weight:800;color:var(--euc);font-size:14px">Usar</span></div>
+<div class="card pack"><div class="ic" style="background:#fde8e4">💧</div><div style="flex:1"><b>Drenagem linfática</b><div class="mut" style="font-size:13px">Circulação, pós-operatório · 19 perguntas</div></div><span style="font-weight:800;color:var(--euc);font-size:14px">Usar</span></div>
+<div class="card pack"><div class="ic" style="background:#f1efec">✏️</div><div style="flex:1"><b>Do zero</b><div class="mut" style="font-size:13px">Monte todas as perguntas você mesma</div></div><span style="font-weight:800;color:var(--euc);font-size:14px">Criar</span></div>
+<div class="ban" style="font-size:14px;margin-top:6px"><b>Dica:</b> você pode ter mais de uma ficha, por exemplo uma para massagem relaxante e outra para gestantes, cada uma com seu link.</div>
+</div><div class="tabs" data-on="2"></div></div></div>
+<figcaption><b>5. Modelos de perguntas</b>Pacotes prontos em Personalizar: relaxante, esportiva, gestantes e drenagem. Cada um já vem com as perguntas certas, e dá para editar depois.</figcaption></figure>
+
+<figure><div class="ph"><div class="s"><div class="in">
+<h3>Privacidade e LGPD</h3><div class="mut" style="margin-bottom:12px">O termo que o cliente aceita na ficha.</div>
+<div class="tb"><span>B</span><span><i>I</i></span><span>• Lista</span><span style="margin-left:auto">Restaurar padrão</span></div>
+<div class="doc"><b>Termo de consentimento</b><br>Eu autorizo o <b>Studio Equilíbrio</b> a usar meus dados pessoais e de saúde somente para planejar e realizar meu atendimento de massoterapia. Os dados ficam guardados com segurança, não são compartilhados com terceiros e posso pedir para ver, corrigir ou apagar a qualquer momento pelo WhatsApp (48) 99999-0000…</div>
+<div class="mut" style="font-size:12px;margin:6px 0 12px">Última edição em 15/12 · os clientes que já aceitaram continuam com a versão antiga registrada</div>
+<h4>Pedidos dos clientes</h4>
+<div class="card"><div class="item"><div class="t"><b>Lúcia Ferreira</b><small>pediu para apagar · 14/12</small></div><span class="pill warn">Pendente</span></div>
+<div class="item"><div class="t"><b>Renata Lima</b><small>pediu cópia dos dados · 02/12</small></div><span class="pill atend">Enviado</span></div></div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn o" style="font-size:14px">Exportar dados</div><div class="btn" style="font-size:14px;background:#9b2f1f">Apagar dados</div></div>
+</div><div class="tabs" data-on="3"></div></div></div>
+<figcaption><b>6. Termo LGPD e pedidos</b>Cada profissional edita o próprio termo (o app guarda qual versão cada cliente aceitou) e atende os pedidos de ver, exportar ou apagar os dados num lugar só.</figcaption></figure>
+</section>
+<p class="note">Nomes, datas e números são exemplos inventados para mostrar o visual.</p>
+<script>
+{
+const leaf='<svg viewBox="0 0 40 40" width="20" fill="none" stroke="#3f6b5c" stroke-width="3" stroke-linecap="round"><path d="M10 34C14 24 20 16 30 6"/><path d="M17 23c-5-1-8-4-9-9 5 0 8 4 9 9zM22 16c5-2 7-6 7-10-5 1-7 5-7 10z" fill="#a9c4b5"/></svg>';
+const burger='<svg viewBox="0 0 24 24" width="22" fill="none" stroke="#3f6b5c" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+const T=['Início','Fichas','Personalizar','Perfil'];
+for(const t of document.querySelectorAll('.tabs'))t.innerHTML=`<span class="lg">${leaf}</span><span class="sp">${T[+t.dataset.on]}</span><span class="mn" aria-label="Abrir menu">${burger}</span>`;
+const pts=(a)=>a.map((v,i)=>`${10+i*56},${110-v*10}`).join(' ');
+const A=[9,8,7,6,4,3.5],B=[6,6,5,5,4,4];
+document.getElementById('evo').innerHTML=[0,5,10].map(v=>`<line x1="0" x2="300" y1="${110-v*10}" y2="${110-v*10}" stroke="#ece4da"/>`).join('')+
+`<polyline points="${pts(A)}" fill="none" stroke="#c9683e" stroke-width="3" vector-effect="non-scaling-stroke"/><polyline points="${pts(B)}" fill="none" stroke="#3f6b5c" stroke-width="3" vector-effect="non-scaling-stroke"/>`;
+}
+</script>
+</body>
+</html>
