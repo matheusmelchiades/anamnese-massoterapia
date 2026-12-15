@@ -1,30 +1,106 @@
 # Anamnese Massoterapia
 
-Ficha de anamnese para massoterapeutas: o cliente preenche no celular antes da primeira sessão e o profissional recebe as respostas. Cada profissional configura a ficha do seu jeito.
+App web para massoterapeutas. O profissional cria a conta, personaliza a ficha de anamnese e compartilha um link (ou QR code). O cliente preenche no celular, sem precisar de login, e a ficha chega no painel do profissional.
 
-## Configurar
+Feito com Vite (JavaScript puro), Firebase Authentication, Cloud Firestore (São Paulo) e Firebase Hosting.
 
-Edite `public/config.js`:
+## O que tem
 
-| Campo | Para que serve |
-| --- | --- |
-| `nome` e `artigo` | Como o cliente chama você nas frases ("autorizo a Ana...") |
-| `marca` | Nome que aparece no topo da ficha e na mensagem do WhatsApp |
-| `whatsapp` | Número com 55 + DDD; o botão final abre a conversa com você |
+**Para o cliente** (`/f/<endereco>`)
+- Página pública do profissional: nome do espaço, cidade, especialidades, bio, WhatsApp e Instagram.
+- Ficha em etapas, letras grandes, rascunho salvo no próprio celular e autorização LGPD no final.
+
+**Para o profissional** (`/`)
+- Entrar com Google ou e-mail e senha, criar conta, esqueci minha senha.
+- Início: total de fichas, novas, deste mês, gráfico dos últimos 6 meses, link, QR code (com download para imprimir), Instagram e WhatsApp.
+- Fichas: busca pelo nome e filtros por status (nova, agendada, atendida, arquivada).
+- Detalhe da ficha: alertas de saúde, resumo visual (onde dói, sono, rotina, água, exercício, o que busca), respostas completas, status, anotações privadas, WhatsApp do cliente, PDF e apagar.
+- Personalizar: 10 paletas de cores; ligar, desligar, reordenar e editar perguntas; criar perguntas novas.
+- Perfil: dados da página pública e troca do endereço do link.
+
+## Rodar no computador (sem criar nada no Firebase)
+
+Precisa de Node 20+ e Java 11+ (para os emuladores).
+
+```bash
+npm install
+npm run emulators      # terminal 1: login e banco de dados de mentira
+npm run dev:emu        # terminal 2: abre o app em http://localhost:5173
+```
+
+Crie uma conta qualquer em "Criar conta" e abra a ficha em `http://localhost:5173/f/<endereco>`. Para ver os dados gravados, acesse http://localhost:4000.
+
+Testes das regras de segurança:
+
+```bash
+npm run test:rules
+```
+
+## Colocar no ar
+
+### 1. Criar o projeto no Firebase
+
+1. Acesse https://console.firebase.google.com e crie um projeto (o Google Analytics pode ficar desligado).
+2. **Authentication > Começar > Método de login**: ative **Google** e **E-mail/senha**.
+3. **Firestore Database > Criar banco de dados**: escolha o local **southamerica-east1 (São Paulo)** e o **modo de produção**. O local não pode ser trocado depois.
+4. **Configurações do projeto > Seus apps > Web (`</>`)**: registre um app e copie o objeto `firebaseConfig`.
+
+### 2. Ligar o código ao projeto
+
+1. Cole a configuração em `src/firebase-config.js` (esses valores não são segredo; a proteção está em `firestore.rules`).
+2. Troque `SEU-PROJETO-FIREBASE` pelo ID do projeto em `.firebaserc`.
+
+### 3. Publicar
+
+```bash
+npx firebase login
+npm run deploy         # gera o build e publica regras + site
+```
+
+O app fica em `https://<id-do-projeto>.web.app`. Se usar um domínio próprio, adicione-o em **Hosting > Adicionar domínio personalizado** e também em **Authentication > Configurações > Domínios autorizados** (senão o login com Google não abre).
+
+Tudo cabe no plano gratuito (Spark).
+
+### 4. GitHub
+
+Crie um repositório **privado** vazio chamado `anamnese-massoterapia` e envie:
+
+```bash
+git remote add origin git@github.com:<seu-usuario>/anamnese-massoterapia.git
+git push -u origin main
+```
+
+## Por que Firebase Hosting e não Vercel
+
+O app é estático (sem servidor próprio) e já depende do Firebase para login e banco. Com o Hosting fica tudo num projeto só: um comando publica site e regras, o domínio `*.web.app` já vem autorizado no login, e não há outra conta para administrar. A Vercel funcionaria, mas só acrescentaria uma peça.
 
 ## Estrutura
 
-- `public/index.html`: a ficha (6 etapas, pt-BR, letras grandes, envio pelo WhatsApp).
-- `public/config.js`: configuração do profissional.
-- `design/`: propostas de estilo e paletas (paleta escolhida: Eucalipto).
-- `legacy/`: script de planilha Google, alternativa descartada.
+```
+index.html, src/app/      área do profissional (rotas por #/inicio, #/fichas, #/ficha/<id>, #/personalizar, #/perfil)
+f.html, src/ficha/        página pública e ficha do cliente
+src/shared/               Firebase, perguntas padrão, paletas, alertas e resumo
+src/firebase-config.js    configuração do seu projeto Firebase
+firestore.rules           quem pode ler e gravar o quê
+tests/                    testes das regras (emulador)
+design/                   telas e paletas usadas como referência
+```
 
-## Próximos passos
+## Dados
 
-- Gravar as fichas no Firestore (região `southamerica-east1`), com regras que só permitem criar fichas publicamente e ler/editar pela conta do profissional.
-- Login e painel do profissional (Firebase Authentication): busca, status, anotações, exportar e apagar.
-- Publicação no Firebase Hosting.
+| Coleção | Conteúdo | Quem lê |
+| --- | --- | --- |
+| `slugs/{endereco}` | qual conta é dona do link | qualquer pessoa |
+| `profiles/{uid}` | página pública, paleta e perguntas | qualquer pessoa (é a página pública) |
+| `profiles/{uid}/fichas/{id}` | respostas do cliente, status e anotações | só o profissional dono |
+
+O cliente só consegue **criar** uma ficha nova, com status "nova" e autorização marcada. Ele não lê nada depois de enviar. O profissional só pode mudar status e anotações; as respostas não podem ser alteradas.
 
 ## Dados de saúde (LGPD)
 
-As fichas contêm dados sensíveis de saúde. Só a conta do profissional pode lê-las, e o cliente pode pedir correção ou exclusão a qualquer momento.
+As fichas têm dados sensíveis de saúde. Ficam no Brasil (São Paulo), só a conta do profissional lê, e ele pode apagar uma ficha a qualquer momento (por exemplo, a pedido do cliente). A mensagem opcional de WhatsApp no final da ficha só avisa que ela foi enviada, sem dados de saúde.
+
+## Fica para depois
+
+- Foto do perfil (precisa do Cloud Storage, que hoje exige o plano pago Blaze).
+- As melhorias desenhadas em `design/melhorias.html`: lembrete de rascunho, alerta antes da sessão, ficha de retorno, histórico do cliente, modelos de perguntas e termo LGPD editável.

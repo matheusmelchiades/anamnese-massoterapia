@@ -1,0 +1,76 @@
+rules_version = '2';
+
+// Anamnese Massoterapia: regras de segurança.
+// - profiles/{uid}: página pública do profissional (qualquer um lê; só o dono escreve).
+// - slugs/{slug}: reserva do endereço /f/{slug} (único por profissional).
+// - profiles/{uid}/fichas/{id}: dados de SAÚDE. Qualquer pessoa pode ENVIAR uma ficha nova,
+//   mas só o profissional dono da conta pode ler, editar status/anotações ou apagar.
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
+    function str(v, max) { return v is string && v.size() <= max; }
+
+    match /slugs/{slug} {
+      allow get: if true;
+      allow list: if false;
+      allow create: if signedIn()
+        && slug.matches('^[a-z0-9]([a-z0-9-]{1,38})[a-z0-9]$')
+        && request.resource.data.keys().hasOnly(['uid'])
+        && request.resource.data.uid == request.auth.uid;
+      allow delete: if signedIn() && resource.data.uid == request.auth.uid;
+      allow update: if false;
+    }
+
+    match /profiles/{uid} {
+      function validProfile() {
+        let d = request.resource.data;
+        return d.keys().hasOnly(['slug', 'marca', 'nome', 'artigo', 'cidade', 'especialidades', 'bio',
+                                 'whatsapp', 'instagram', 'palette', 'form', 'createdAt', 'updatedAt'])
+          && d.keys().hasAll(['slug', 'marca'])
+          && str(d.slug, 40) && str(d.marca, 80)
+          && (!('nome' in d) || str(d.nome, 40))
+          && (!('artigo' in d) || d.artigo in ['a', 'o', ''])
+          && (!('cidade' in d) || str(d.cidade, 60))
+          && (!('especialidades' in d) || (d.especialidades is list && d.especialidades.size() <= 8))
+          && (!('bio' in d) || str(d.bio, 600))
+          && (!('whatsapp' in d) || str(d.whatsapp, 20))
+          && (!('instagram' in d) || str(d.instagram, 40))
+          && (!('palette' in d) || str(d.palette, 30))
+          // o endereço precisa estar reservado para este mesmo profissional
+          && getAfter(/databases/$(database)/documents/slugs/$(d.slug)).data.uid == uid;
+      }
+
+      allow get: if true;
+      allow list: if false;
+      allow create, update: if isOwner(uid) && validProfile();
+      allow delete: if false;
+
+      match /fichas/{fichaId} {
+        function validNew() {
+          let d = request.resource.data;
+          return d.keys().hasOnly(['nome', 'nascimento', 'telefone', 'answers', 'alertas', 'consent',
+                                   'status', 'createdAt'])
+            && d.keys().hasAll(['nome', 'telefone', 'answers', 'consent', 'status', 'createdAt'])
+            && str(d.nome, 120) && d.nome.size() > 0
+            && str(d.telefone, 30)
+            && (!('nascimento' in d) || str(d.nascimento, 10))
+            && d.answers is list && d.answers.size() <= 12
+            && (!('alertas' in d) || (d.alertas is list && d.alertas.size() <= 20))
+            && d.consent is map && d.consent.aceito == true
+            && d.status == 'nova'
+            && d.createdAt == request.time
+            && exists(/databases/$(database)/documents/profiles/$(uid));
+        }
+
+        allow create: if validNew();
+        allow get, list, delete: if isOwner(uid);
+        allow update: if isOwner(uid)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'notas', 'updatedAt'])
+          && (!('status' in request.resource.data) || request.resource.data.status in ['nova', 'agendada', 'atendida', 'arquivada'])
+          && (!('notas' in request.resource.data) || str(request.resource.data.notas, 5000));
+      }
+    }
+  }
+}
