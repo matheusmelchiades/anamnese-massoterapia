@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Anamnese Massoterapia, telas do app</title>
+<meta name="claude:search" content="Protótipo das telas de um app de fichas de anamnese para massoterapeutas: página pública do profissional, login, painel com compartilhamento por link, QR code e Instagram, lista e detalhe das fichas, perfil e personalização de paleta e perguntas. Telas de celular em verde sálvia e pêssego.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--pg:light-dark(#efeae3,#141816);--pgink:light-dark(#26302c,#ece7e1);--pgmut:light-dark(#5f6a65,#b3aca4)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--pg);color:var(--pgink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.top{max-width:1240px;margin:0 auto;padding:34px 20px 6px}
+.top h1{font-weight:800;font-size:clamp(30px,5vw,46px);line-height:1.06;margin:0 0 12px}
+.top p{margin:0;color:var(--pgmut);max-width:68ch}
+.flow{max-width:1240px;margin:22px auto 0;padding:0 20px;display:flex;flex-wrap:wrap;gap:8px;font-weight:700;font-size:15px}
+.flow span{background:light-dark(#fff,#222a26);padding:6px 14px;border-radius:999px}
+.flow i{font-style:normal;color:var(--pgmut);align-self:center}
+h2.grp{max-width:1240px;margin:40px auto 0;padding:0 20px;font-size:24px;font-weight:800}
+h2.grp small{display:block;font-size:16px;font-weight:600;color:var(--pgmut)}
+.row{max-width:1240px;margin:0 auto;padding:18px 20px 10px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:28px 24px;align-items:start}
+figure{margin:0}
+figcaption{margin:12px 4px 0;font-size:15px;color:var(--pgmut)}
+figcaption b{display:block;color:var(--pgink);font-size:18px}
+.ph{max-width:340px;margin:0 auto;border-radius:36px;padding:9px;background:#151515;box-shadow:0 16px 36px rgba(0,0,0,.2)}
+/* app screen: always light, the product look */
+.s{--bg:#fbf7f2;--card:#fff;--ink:#26302c;--mut:#5f6a65;--sage:#e4ede7;--euc:#3f6b5c;--peach:#fbe3d4;--ac:#c9683e;--line:#ece4da;--chip:#c9d8cf;
+color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;height:700px;overflow-y:auto;scrollbar-width:none;position:relative;display:flex;flex-direction:column;font-size:15px;line-height:1.45}
+.s::-webkit-scrollbar{display:none}
+.s .in{padding:18px 16px;flex:1}
+.s h3{font-size:22px;font-weight:800;margin:0 0 4px;line-height:1.15}
+.s h4{font-size:16px;font-weight:800;margin:18px 0 8px}
+.s .mut{color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;margin-bottom:10px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px;font-weight:800;background:var(--euc);color:#fff;font-size:16px}
+.btn.o{background:transparent;color:var(--euc);border:2px solid var(--chip)}
+.btn.p{background:var(--ac)}
+.inp{border:2px solid var(--chip);border-radius:12px;padding:11px 12px;background:#fff;margin:4px 0 12px;color:var(--mut)}
+.lab{font-weight:700;font-size:14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1.5px solid var(--chip);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;background:#fff}
+.chip.on{background:var(--euc);border-color:var(--euc);color:#fff}
+.pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
+.nova{background:var(--peach);color:#8a3f1d}.agend{background:#e3e7fb;color:#33408a}.atend{background:var(--sage);color:var(--euc)}
+.warn{background:#fde8e4;color:#9b2f1f}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding:8px 4px 12px;position:sticky;bottom:0;text-align:center;font-size:11px;font-weight:700;color:var(--mut)}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs svg{width:22px;height:22px}
+.tabs .on{color:var(--euc)}
+.av{width:44px;height:44px;border-radius:50%;background:var(--peach);color:var(--ac);display:grid;place-items:center;font-weight:800;flex:none}
+.hrow{display:flex;align-items:center;gap:10px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stats .card{margin:0;padding:12px 8px;text-align:center}
+.stats b{display:block;font-size:26px;line-height:1.1}
+.stats span{font-size:12px;color:var(--mut);font-weight:700}
+.bars{display:flex;align-items:flex-end;gap:5px;height:60px;margin-top:6px}
+.bars i{flex:1;background:var(--chip);border-radius:4px 4px 0 0}
+.bars i:last-child{background:var(--ac)}
+.share{display:grid;grid-template-columns:96px 1fr;gap:12px;align-items:center}
+.qr{width:96px;height:96px;background:#fff;border-radius:10px;padding:6px;border:1px solid var(--line)}
+.sbtn{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.sbtn div{border-radius:12px;padding:8px 2px;text-align:center;font-size:12px;font-weight:800;background:var(--sage);color:var(--euc)}
+.sbtn div:first-child{background:linear-gradient(135deg,#f9a26c,#d1478c);color:#fff}
+.link{background:var(--sage);border-radius:12px;padding:9px 12px;font-weight:700;color:var(--euc);font-size:13px;display:flex;justify-content:space-between}
+.item{display:flex;gap:10px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .t{flex:1}
+.item b{display:block}
+.item small{color:var(--mut)}
+.srch{display:flex;gap:8px;align-items:center;border:2px solid var(--chip);border-radius:14px;padding:10px 12px;background:#fff;color:var(--mut);margin:10px 0}
+.alert{background:#fde8e4;border-radius:14px;padding:12px;color:#7d2416;font-weight:700;font-size:14px}
+.pain div{display:grid;grid-template-columns:72px 1fr;gap:8px;align-items:center;font-size:13px;font-weight:700;margin:5px 0}
+.pain i{display:block;height:10px;border-radius:5px;background:var(--ac)}
+.sw{display:flex;gap:8px;flex-wrap:wrap}
+.sw div{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1.5px var(--line);display:flex;overflow:hidden}
+.sw div i{flex:1}
+.sw div.on{box-shadow:0 0 0 3px var(--ac)}
+.qe{display:flex;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line);font-weight:700;font-size:14px}
+.qe:first-child{border-top:0}
+.qe .g{color:var(--chip);font-size:18px;letter-spacing:-2px}
+.qe .t{flex:1}
+.qe small{display:block;font-weight:600;color:var(--mut);font-size:12px}
+.tg{width:38px;height:22px;border-radius:11px;background:var(--euc);position:relative;flex:none}
+.tg::after{content:"";position:absolute;right:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff}
+.tg.off{background:var(--chip)}.tg.off::after{right:auto;left:3px}
+.hero{background:var(--sage);padding:26px 18px 22px;text-align:center}
+.hero .av{width:84px;height:84px;font-size:30px;margin:0 auto 10px;background:var(--peach)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sage);border-radius:12px;padding:4px;margin:14px 0;font-weight:800;text-align:center;font-size:14px}
+.seg div{padding:8px;border-radius:9px;color:var(--euc)}
+.seg .on{background:#fff}
+.note{max-width:1240px;margin:0 auto;padding:30px 20px 50px;color:var(--pgmut);font-size:15px}
+.next{max-width:1240px;margin:40px auto 0;padding:0 20px}
+.next ol{padding-left:22px;max-width:70ch}
+.next li{margin-bottom:6px}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Anamnese Massoterapia: telas da nova versão</h1>
+<p>Cada profissional cria a conta, personaliza a ficha (cores e perguntas), compartilha por link, QR code ou Instagram, e organiza as fichas que recebe. Mesma paleta Eucalipto e a mesma letra grande da ficha atual.</p>
+</header>
+<div class="flow"><span>Página pública</span><i>→</i><span>Ficha do cliente</span><i>→</i><span>Painel do profissional</span><i>→</i><span>Fichas</span><i>→</i><span>Detalhe da ficha</span></div>
+
+<h2 class="grp">O que o cliente vê<small>Sem login. Cada profissional tem seu próprio endereço.</small></h2>
+<section class="row">
+<figure><div class="ph"><div class="s">
+<div class="hero"><div class="av">SE</div><h3>Studio Equilíbrio</h3><div class="mut">Massoterapia · Florianópolis</div>
+<div class="chips" style="justify-content:center;margin-top:12px"><span class="chip">Relaxante</span><span class="chip">Drenagem</span><span class="chip">Terapêutica</span></div></div>
+<div class="in">
+<p style="margin:0 0 14px">Massagens para aliviar dores, desinchar e desacelerar. Antes da primeira sessão, preencha sua ficha para eu preparar um atendimento seguro e do seu jeito.</p>
+<div class="btn p" style="margin-bottom:10px">Preencher minha ficha</div>
+<div class="btn o" style="margin-bottom:10px">Falar no WhatsApp</div>
+<div class="btn o">Ver no Instagram</div>
+<p class="mut" style="font-size:13px;text-align:center;margin-top:16px">anamnese.app/studio-equilibrio</p>
+</div></div></div>
+<figcaption><b>1. Página pública do profissional</b>Foto, nome do espaço, especialidades e o botão da ficha. É o link que vai na bio do Instagram.</figcaption></figure>
+
+<figure><div class="ph"><div class="s">
+<div class="hero" style="text-align:left;padding:22px 18px"><div class="mut" style="font-weight:700;color:var(--euc)">Studio Equilíbrio · Massoterapia</div><h3 style="font-size:26px;color:var(--euc)">Que bom ter você aqui!</h3><div class="mut">Parte 4 de 6 · Sua saúde</div></div>
+<div class="in"><div class="card">
+<div class="lab" style="font-size:16px">Tem pressão alta?</div><div class="chips" style="margin:8px 0 14px"><span class="chip" style="padding:9px 16px">Sim</span><span class="chip on" style="padding:9px 16px">✓ Não</span><span class="chip" style="padding:9px 16px">Não sei</span></div>
+<div class="lab" style="font-size:16px">Já fez alguma cirurgia?</div><div class="chips" style="margin:8px 0 8px"><span class="chip on" style="padding:9px 16px">✓ Sim</span><span class="chip" style="padding:9px 16px">Não</span></div>
+<div style="background:var(--peach);border-radius:12px;padding:10px"><div class="lab">Qual e há quanto tempo?</div><div class="inp" style="margin-bottom:0;color:var(--ink)">Joelho, há 2 anos</div></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin-top:6px"><div class="btn o">Voltar</div><div class="btn">Próximo</div></div>
+</div></div></div>
+<figcaption><b>2. A ficha (já pronta)</b>Usa as cores e as perguntas que o profissional escolheu. As respostas vão direto para o painel dele.</figcaption></figure>
+</section>
+
+<h2 class="grp">Área do profissional<small>Com login. Funciona no celular e no computador.</small></h2>
+<section class="row">
+<figure><div class="ph"><div class="s"><div class="in" style="padding-top:40px">
+<div style="width:54px;height:54px;border-radius:16px;background:var(--sage);display:grid;place-items:center;margin-bottom:16px"><svg viewBox="0 0 40 40" width="34" fill="none" stroke="#3f6b5c" stroke-width="2.5" stroke-linecap="round"><path d="M10 34C14 24 20 16 30 6"/><path d="M17 23c-5-1-8-4-9-9 5 0 8 4 9 9zM22 16c5-2 7-6 7-10-5 1-7 5-7 10z" fill="#a9c4b5"/></svg></div>
+<h3 style="font-size:26px">Anamnese Massoterapia</h3><p class="mut" style="margin:4px 0 0">Suas fichas de anamnese organizadas num lugar só.</p>
+<div class="seg"><div class="on">Entrar</div><div>Criar conta</div></div>
+<div class="lab">E-mail</div><div class="inp">voce@email.com</div>
+<div class="lab">Senha</div><div class="inp">••••••••</div>
+<div class="btn" style="margin-bottom:10px">Entrar</div>
+<div class="btn o"><svg width="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6z"/></svg>Entrar com Google</div>
+<p class="mut" style="text-align:center;font-size:13px;margin-top:16px">Esqueci minha senha</p>
+</div></div></div>
+<figcaption><b>3. Login e cadastro</b>E-mail e senha ou conta Google. No cadastro, o profissional escolhe o endereço da sua página.</figcaption></figure>
+
+<figure><div class="ph"><div class="s"><div class="in">
+<div class="hrow"><div class="av">SE</div><div style="flex:1"><div class="mut" style="font-size:13px">Bom dia</div><b style="font-size:18px">Studio Equilíbrio</b></div></div>
+<h4>Suas fichas</h4>
+<div class="stats"><div class="card"><b>48</b><span>no total</span></div><div class="card"><b style="color:var(--ac)">5</b><span>novas</span></div><div class="card"><b>12</b><span>este mês</span></div></div>
+<div class="card" style="margin-top:10px"><div class="lab">Fichas por mês</div><div class="bars"><i style="height:30%"></i><i style="height:45%"></i><i style="height:40%"></i><i style="height:62%"></i><i style="height:55%"></i><i style="height:85%"></i></div></div>
+<h4>Compartilhe sua ficha</h4>
+<div class="card"><div class="share"><svg class="qr" id="qr" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><div><div class="lab" style="margin-bottom:6px">Seu link</div><div class="link"><span>anamnese.app/studio-equilibrio</span></div><div class="mut" style="font-size:12px;margin-top:6px">Baixe o QR code para imprimir na recepção</div></div></div>
+<div class="sbtn"><div>Instagram</div><div>WhatsApp</div><div>Copiar link</div></div></div>
+<h4>Chegaram agora</h4>
+<div class="card"><div class="item"><div class="av" style="width:36px;height:36px;font-size:13px">MA</div><div class="t"><b>Marina Alves</b><small>hoje, 9:40</small></div><span class="pill nova">Nova</span></div>
+<div class="item"><div class="av" style="width:36px;height:36px;font-size:13px">TG</div><div class="t"><b>Teresa Gomes</b><small>ontem</small></div><span class="pill nova">Nova</span></div></div>
+</div>
+<div class="tabs" data-on="0"></div></div></div>
+<figcaption><b>4. Início</b>Quantas fichas chegaram, um gráfico simples por mês e tudo para compartilhar: QR code, link, Instagram e WhatsApp.</figcaption></figure>
+
+<figure><div class="ph"><div class="s"><div class="in">
+<h3>Fichas</h3><div class="mut">48 clientes</div>
+<div class="srch"><svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Buscar pelo nome</div>
+<div class="chips" style="margin-bottom:12px"><span class="chip on">Todas</span><span class="chip">Novas · 5</span><span class="chip">Agendadas</span><span class="chip">Atendidas</span><span class="chip">Arquivadas</span></div>
+<div class="card" id="list"></div>
+</div>
+<div class="tabs" data-on="1"></div></div></div>
+<figcaption><b>5. Fichas</b>Busca pelo nome, filtro por status e alertas de saúde visíveis já na lista (gestante, pressão alta, trombose).</figcaption></figure>
+
+<figure><div class="ph"><div class="s"><div class="in">
+<div class="mut" style="font-weight:700;font-size:14px">← Fichas</div>
+<div class="hrow" style="margin:12px 0"><div class="av" style="width:56px;height:56px;font-size:20px">MA</div><div style="flex:1"><h3 style="font-size:20px">Marina Alves</h3><div class="mut">58 anos · recebida hoje</div></div></div>
+<div class="chips" style="margin-bottom:12px"><span class="chip on">Nova</span><span class="chip">Agendada</span><span class="chip">Atendida</span></div>
+<div class="alert">⚠ Atenção: pressão alta · toma losartana · cirurgia no joelho há 2 anos</div>
+<h4>Onde sente dor</h4>
+<div class="card pain"><div>Pescoço<i style="width:100%"></i></div><div>Ombros<i style="width:60%"></i></div><div>Lombar<i style="width:60%;background:#e8a98a"></i></div><div>Cabeça<i style="width:25%;background:var(--chip)"></i></div></div>
+<h4>Rotina</h4>
+<div class="card" style="font-size:14px">Sono 2 de 5 · trabalha sentada · bebe 1 a 2 L de água · caminhada 2 a 3x por semana</div>
+<h4>Suas anotações</h4>
+<div class="inp" style="min-height:64px">Usar pressão média, evitar joelho direito…</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn">WhatsApp</div><div class="btn o">Exportar PDF</div></div>
+<p style="text-align:center;color:#9b2f1f;font-weight:700;font-size:13px;margin:14px 0 0">Apagar ficha (pedido do cliente)</p>
+</div>
+<div class="tabs" data-on="1"></div></div></div>
+<figcaption><b>6. Detalhe da ficha</b>Alertas de saúde no topo, mapa de dores em barras, status, anotações da sessão, exportar em PDF e apagar a pedido do cliente (LGPD).</figcaption></figure>
+
+<figure><div class="ph"><div class="s"><div class="in">
+<h3>Personalizar ficha</h3><div class="mut">As mudanças valem para as próximas fichas.</div>
+<h4>Cores</h4>
+<div class="sw" id="sw"></div>
+<h4>Perguntas</h4>
+<div class="chips" style="margin-bottom:10px"><span class="chip">Sobre você</span><span class="chip">Dia a dia</span><span class="chip">Dores</span><span class="chip on">Saúde</span><span class="chip">Massagem</span></div>
+<div class="card" id="qs"></div>
+<div class="btn o" style="margin-bottom:10px">+ Adicionar pergunta</div>
+<div class="btn">Ver como o cliente vê</div>
+</div>
+<div class="tabs" data-on="2"></div></div></div>
+<figcaption><b>7. Personalizar</b>Escolhe a paleta (as 10 que já fizemos), liga e desliga perguntas, muda a ordem arrastando, edita o texto e cria perguntas novas.</figcaption></figure>
+
+<figure><div class="ph"><div class="s"><div class="in">
+<h3>Perfil</h3>
+<div style="text-align:center;margin:14px 0"><div class="av" style="width:84px;height:84px;font-size:28px;margin:0 auto 8px">SE</div><span style="font-weight:800;color:var(--euc);font-size:14px">Trocar foto</span></div>
+<div class="lab">Nome do espaço</div><div class="inp" style="color:var(--ink)">Studio Equilíbrio</div>
+<div class="lab">Seu endereço</div><div class="inp" style="color:var(--ink)">anamnese.app/<b>studio-equilibrio</b></div>
+<div class="lab">Como os clientes chamam você</div><div class="chips" style="margin:6px 0 12px"><span class="chip on">a terapeuta</span><span class="chip">o terapeuta</span><span class="chip">pelo nome</span></div>
+<div class="lab">WhatsApp</div><div class="inp" style="color:var(--ink)">(48) 99999-0000</div>
+<div class="lab">Instagram</div><div class="inp" style="color:var(--ink)">@studioequilibrio</div>
+<div class="lab">Sobre você</div><div class="inp" style="min-height:60px;color:var(--ink)">Massagens para aliviar dores e desacelerar…</div>
+<div class="btn">Salvar</div>
+</div>
+<div class="tabs" data-on="3"></div></div></div>
+<figcaption><b>8. Perfil</b>Os dados que aparecem na página pública e na ficha: nome do espaço, endereço, WhatsApp, Instagram e uma apresentação curta.</figcaption></figure>
+</section>
+
+<section class="next">
+<h2 style="font-size:24px;font-weight:800;margin:0 0 10px">Como isso vira código</h2>
+<ol>
+<li><b>Login e contas</b> (Firebase Authentication): e-mail e senha ou conta Google.</li>
+<li><b>Banco</b> (Firestore, em São Paulo): cada profissional com seu perfil, sua configuração da ficha e suas fichas. Só o dono da conta lê as próprias fichas.</li>
+<li><b>Telas</b> nesta ordem: perfil e página pública, depois a ficha lendo a configuração, depois Início, Fichas e detalhe, e por último Personalizar.</li>
+</ol>
+</section>
+<p class="note">Nomes, números e respostas nas telas são exemplos inventados para mostrar o visual. O endereço anamnese.app também é só ilustrativo.</p>
+
+<script>
+{
+const ic={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',brush:'<path d="M14 4l6 6-9 9H5v-6z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const T=[['Início','home'],['Fichas','list'],['Personalizar','brush'],['Perfil','user']];
+for(const t of document.querySelectorAll('.tabs')){const on=+t.dataset.on;t.innerHTML=T.map(([n,k],i)=>`<div class="${i==on?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>${n}</div>`).join('')}
+const L=[['Marina Alves','58 anos · hoje','nova','Nova',['Pressão alta']],['Teresa Gomes','64 anos · ontem','nova','Nova',[]],['Juliana Prado','34 anos · 12/12','agend','Agendada',['Gestante']],['Lúcia Ferreira','71 anos · 10/12','atend','Atendida',['Trombose']],['Renata Lima','45 anos · 08/12','atend','Atendida',[]],['Sônia Ramos','67 anos · 05/12','atend','Atendida',['Pressão alta']]];
+document.getElementById('list').innerHTML=L.map(([n,d,c,s,w])=>`<div class="item"><div class="av" style="width:38px;height:38px;font-size:13px">${n.split(' ').map(x=>x[0]).join('')}</div><div class="t"><b>${n}</b><small>${d}</small>${w.length?`<div style="margin-top:3px">${w.map(x=>`<span class="pill warn">${x}</span>`).join(' ')}</div>`:''}</div><span class="pill ${c}">${s}</span></div>`).join('');
+const P=[['#3f6b5c','#e08a5f','#a9c4b5'],['#1f4e5a','#ef6f5e','#d9c4ae'],['#6a58a6','#f2a65a','#cfc4ea'],['#8a5a44','#4f7c74','#d8b9a2'],['#1e5f8c','#f5b041','#a8cbe0'],['#b4566a','#5a8f86','#ebc4c6'],['#24152b','#ffb38a','#c9b3e6'],['#6f8a2f','#b5793b','#d6deb0'],['#4b4744','#c79a3e','#cfc8c0'],['#5f6b3a','#e2683c','#f7c9a8']];
+document.getElementById('sw').innerHTML=P.map((c,i)=>`<div class="${i==0?'on':''}">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div>`).join('');
+const Q=[['Tem pressão alta?','Sim / Não / Não sei',1],['Tem problema no coração?','Sim / Não + qual',1],['Já teve trombose?','Sim / Não + quando',1],['Está grávida ou pode estar?','Sim / Não / Não se aplica',1],['Tem alergia a óleos ou cremes?','Sim / Não + a quê',1],['Usa marcapasso?','Pergunta nova sua',0]];
+document.getElementById('qs').innerHTML=Q.map(([q,s,on])=>`<div class="qe"><span class="g">⋮⋮</span><div class="t">${q}<small>${s}</small></div><div class="tg ${on?'':'off'}"></div></div>`).join('');
+// QR ilustrativo
+let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;let q='';
+const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#26302c"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#3f6b5c"/>`;
+for(let y=0;y<25;y++)for(let x=0;x<25;x++){const f=(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);if(!f&&r()>.52)q+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#26302c"/>`}
+document.getElementById('qr').innerHTML=q+fin(0,0)+fin(18,0)+fin(0,18);
+}
+</script>
+</body>
+</html>
