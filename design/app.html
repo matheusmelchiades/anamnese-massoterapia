@@ -199,7 +199,20 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 <div class="hrow" style="margin:12px 0"><div class="av" style="width:56px;height:56px;font-size:20px">MA</div><div style="flex:1"><h3 style="font-size:20px">Marina Alves</h3><div class="mut">58 anos · recebida hoje</div></div></div>
 <div class="chips" style="margin-bottom:12px"><span class="chip on">Nova</span><span class="chip">Agendada</span><span class="chip">Atendida</span></div>
 <div class="alert">⚠ Atenção: pressão alta · toma losartana · cirurgia no joelho há 2 anos</div>
-<h4>Respostas da ficha</h4>
+<h4>Resumo</h4>
+<div class="card" style="display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:center"><svg viewBox="0 0 120 200" width="110" aria-label="Mapa do corpo com as dores">
+<g fill="#e4ede7" stroke="#a9c4b5" stroke-width="2"><circle cx="60" cy="22" r="15"/><rect x="38" y="44" width="44" height="66" rx="16"/><rect x="20" y="48" width="14" height="58" rx="7"/><rect x="86" y="48" width="14" height="58" rx="7"/><rect x="41" y="108" width="16" height="78" rx="8"/><rect x="63" y="108" width="16" height="78" rx="8"/></g>
+<g fill="#c9683e"><circle cx="60" cy="40" r="7"/><circle cx="40" cy="50" r="5" opacity=".55"/><circle cx="80" cy="50" r="5" opacity=".55"/><circle cx="60" cy="96" r="6" opacity=".55"/><circle cx="60" cy="16" r="5" opacity=".55"/></g></svg>
+<div style="font-size:13px"><div style="font-weight:800;margin-bottom:6px">Onde dói</div>
+<div class="hrow" style="gap:6px;margin-bottom:4px"><i style="width:12px;height:12px;border-radius:50%;background:#c9683e;flex:none"></i><b>Sempre:</b> pescoço</div>
+<div class="hrow" style="gap:6px"><i style="width:12px;height:12px;border-radius:50%;background:#c9683e;opacity:.55;flex:none"></i><span><b>Às vezes:</b> cabeça, ombros, lombar</span></div></div></div>
+<div class="stats" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+<div class="card" style="text-align:left;padding:10px 12px"><span>Sono</span><b style="font-size:20px;color:#9b2f1f">2 de 5</b><span>acha insuficiente</span></div>
+<div class="card" style="text-align:left;padding:10px 12px"><span>Rotina</span><b style="font-size:20px">Sentada</b><span>contadora</span></div>
+<div class="card" style="text-align:left;padding:10px 12px"><span>Água</span><b style="font-size:20px">1 a 2 L</b><span>por dia</span></div>
+<div class="card" style="text-align:left;padding:10px 12px"><span>Exercício</span><b style="font-size:20px">2 a 3x</b><span>caminhada, 1 ano</span></div></div>
+<div class="card" style="margin-top:8px;font-size:14px"><div style="font-weight:800;margin-bottom:6px">O que ela quer</div><div class="chips"><span class="chip on">Aliviar dores</span><span class="chip on">Dormir melhor</span><span class="chip">Toque médio</span></div></div>
+<h4>Respostas completas</h4>
 <div id="resp"></div>
 <h4>Suas anotações</h4>
 <div class="inp" style="min-height:64px">Usar pressão média, evitar joelho direito…</div>
@@ -207,7 +220,7 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 <p style="text-align:center;color:#9b2f1f;font-weight:700;font-size:13px;margin:14px 0 0">Apagar ficha (pedido do cliente)</p>
 </div>
 <div class="tabs" data-on="1"></div></div></div>
-<figcaption><b>6. Detalhe da ficha</b>Alertas de saúde no topo e todas as respostas, organizadas nas mesmas 6 partes da ficha: escolhas, escala do sono, mapa de dores e as respostas extras ("Qual?") logo abaixo de cada pergunta. Depois, status, anotações da sessão, exportar em PDF e apagar a pedido do cliente (LGPD).</figcaption></figure>
+<figcaption><b>6. Detalhe da ficha</b>Alertas no topo, um resumo visual para bater o olho (mapa do corpo com as dores, sono, rotina, água, exercício e o que a pessoa quer) e, abaixo, todas as respostas, organizadas nas mesmas 6 partes da ficha: escolhas, escala do sono, mapa de dores e as respostas extras ("Qual?") logo abaixo de cada pergunta. Depois, status, anotações da sessão, exportar em PDF e apagar a pedido do cliente (LGPD).</figcaption></figure>
 
 <figure><div class="ph"><div class="s"><div class="in">
 <h3>Personalizar ficha</h3><div class="mut">As mudanças valem para as próximas fichas.</div>
@@ -274,7 +287,7 @@ const PN=[['Cabeça',1],['Pescoço',2],['Ombros',1],['Costas',0],['Lombar',1],['
 const qa=([q,a,f])=>{if(q=='pain')return `<div class="pg"><div></div><span>Nunca</span><span>Às vezes</span><span>Sempre</span>${PN.map(([n,v])=>`<em>${n}</em>${[0,1,2].map(i=>`<u class="${i==v?'on':''}"></u>`).join('')}`).join('')}</div>`;
 let A;if(a.startsWith('sc:')){const[,n,t]=a.split(':');A=`<div class="a">${n} de 5 · ${t}</div><div class="dots5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}else{const y=a.endsWith('!');A=`<div class="a ${y?'y':''}">${y?a.slice(0,-1):a}</div>`}
 return `<div class="qa"><div class="q">${q}</div>${A}${f?f.map(([x,y])=>`<div class="f"><b>${x}</b>${y}</div>`).join(''):''}</div>`};
-document.getElementById('resp').innerHTML=RS.map(([n,qs],i)=>`<details class="acc" ${i==3||i==2?'open':''}><summary><i>${i+1}</i>${n}<small>${qs.length} resp. ▾</small></summary>${qs.map(qa).join('')}</details>`).join('');
+document.getElementById('resp').innerHTML=RS.map(([n,qs],i)=>`<details class="acc" ${i==3?'open':''}><summary><i>${i+1}</i>${n}<small>${qs.length} resp. ▾</small></summary>${qs.map(qa).join('')}</details>`).join('');
 // QR ilustrativo
 let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;let q='';
 const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#26302c"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#3f6b5c"/>`;
