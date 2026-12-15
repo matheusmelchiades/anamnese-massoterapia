@@ -45,10 +45,17 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 .pill{display:inline-block;border-radius:999px;padding:2px 10px;font-size:12px;font-weight:800}
 .nova{background:var(--peach);color:#8a3f1d}.agend{background:#e3e7fb;color:#33408a}.atend{background:var(--sage);color:var(--euc)}
 .warn{background:#fde8e4;color:#9b2f1f}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:#fff;padding:8px 4px 12px;position:sticky;bottom:0;text-align:center;font-size:11px;font-weight:700;color:var(--mut)}
-.tabs div{display:flex;flex-direction:column;align-items:center;gap:2px}
-.tabs svg{width:22px;height:22px}
-.tabs .on{color:var(--euc)}
+.tabs{order:-1;position:sticky;top:0;z-index:3;display:flex;align-items:center;gap:8px;padding:12px 14px;background:rgba(251,247,242,.94);border-bottom:1px solid var(--line);font-weight:800;color:var(--euc)}
+.tabs .lg{width:30px;height:30px;border-radius:9px;background:var(--sage);display:grid;place-items:center}
+.tabs .sp{flex:1}
+.tabs .mn{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--sage)}
+.ov{position:absolute;inset:0;background:rgba(20,28,24,.45);z-index:5;display:flex;justify-content:flex-end;border-radius:28px;overflow:hidden}
+.dr{width:78%;background:var(--bg);height:100%;padding:18px 14px;display:flex;flex-direction:column;gap:4px}
+.dr .x{align-self:flex-end;width:40px;height:40px;border-radius:12px;background:var(--sage);display:grid;place-items:center;font-weight:800;color:var(--euc)}
+.dr a{display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:14px;font-weight:800;font-size:16px;color:var(--ink);text-decoration:none}
+.dr a svg{width:22px;height:22px;color:var(--euc)}
+.dr a.on{background:var(--sage);color:var(--euc)}
+.dr .sep{height:1px;background:var(--line);margin:8px 0}
 .av{width:44px;height:44px;border-radius:50%;background:var(--peach);color:var(--ac);display:grid;place-items:center;font-weight:800;flex:none}
 .hrow{display:flex;align-items:center;gap:10px}
 .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
@@ -157,6 +164,11 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 </div>
 <div class="tabs" data-on="0"></div></div></div>
 <figcaption><b>4. Início</b>Quantas fichas chegaram, um gráfico simples por mês e tudo para compartilhar: QR code, link, Instagram e WhatsApp.</figcaption></figure>
+<figure><div class="ph"><div class="s"><div class="in" style="opacity:.6">
+<div class="hrow"><div class="av">SE</div><div style="flex:1"><div class="mut" style="font-size:13px">Bom dia</div><b style="font-size:18px">Studio Equilíbrio</b></div></div>
+<h4>Suas fichas</h4><div class="stats"><div class="card"><b>48</b><span>no total</span></div><div class="card"><b>5</b><span>novas</span></div><div class="card"><b>12</b><span>este mês</span></div></div>
+</div><div class="tabs" data-on="0"></div><div class="ov" id="drw"></div></div></div>
+<figcaption><b>4b. Menu</b>Botão ☰ no canto superior direito abre o menu deslizando da direita, com Início, Fichas, Personalizar, Perfil, Ajuda e Sair. Sem barra embaixo.</figcaption></figure>
 
 <figure><div class="ph"><div class="s"><div class="in">
 <h3>Fichas</h3><div class="mut">48 clientes</div>
@@ -224,9 +236,13 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 
 <script>
 {
-const ic={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',brush:'<path d="M14 4l6 6-9 9H5v-6z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>'};
+const ic={home:'<path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/>',list:'<path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/>',brush:'<path d="M14 4l6 6-9 9H5v-6z"/>',user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/>',help:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',out:'<path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/>'};
 const T=[['Início','home'],['Fichas','list'],['Personalizar','brush'],['Perfil','user']];
-for(const t of document.querySelectorAll('.tabs')){const on=+t.dataset.on;t.innerHTML=T.map(([n,k],i)=>`<div class="${i==on?'on':''}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>${n}</div>`).join('')}
+const leaf='<svg viewBox="0 0 40 40" width="20" fill="none" stroke="#3f6b5c" stroke-width="3" stroke-linecap="round"><path d="M10 34C14 24 20 16 30 6"/><path d="M17 23c-5-1-8-4-9-9 5 0 8 4 9 9zM22 16c5-2 7-6 7-10-5 1-7 5-7 10z" fill="#a9c4b5"/></svg>';
+const burger='<svg viewBox="0 0 24 24" width="22" fill="none" stroke="#3f6b5c" stroke-width="2.5" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+for(const t of document.querySelectorAll('.tabs'))t.innerHTML=`<span class="lg">${leaf}</span><span class="sp">${T[+t.dataset.on][0]}</span><span class="mn" aria-label="Abrir menu">${burger}</span>`;
+const sv=k=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg>`;
+document.getElementById('drw').innerHTML=`<div class="dr"><span class="x">✕</span><div class="hrow" style="margin:4px 4px 12px"><div class="av">SE</div><div><b>Studio Equilíbrio</b><div class="mut" style="font-size:13px">Ver minha página</div></div></div>${T.map(([n,k],i)=>`<a class="${i==0?'on':''}">${sv(k)}${n}</a>`).join('')}<div class="sep"></div><a>${sv('help')}Ajuda</a><a style="color:#9b2f1f">${sv('out')}Sair</a></div>`;
 const L=[['Marina Alves','58 anos · hoje','nova','Nova',['Pressão alta']],['Teresa Gomes','64 anos · ontem','nova','Nova',[]],['Juliana Prado','34 anos · 12/12','agend','Agendada',['Gestante']],['Lúcia Ferreira','71 anos · 10/12','atend','Atendida',['Trombose']],['Renata Lima','45 anos · 08/12','atend','Atendida',[]],['Sônia Ramos','67 anos · 05/12','atend','Atendida',['Pressão alta']]];
 document.getElementById('list').innerHTML=L.map(([n,d,c,s,w])=>`<div class="item"><div class="av" style="width:38px;height:38px;font-size:13px">${n.split(' ').map(x=>x[0]).join('')}</div><div class="t"><b>${n}</b><small>${d}</small>${w.length?`<div style="margin-top:3px">${w.map(x=>`<span class="pill warn">${x}</span>`).join(' ')}</div>`:''}</div><span class="pill ${c}">${s}</span></div>`).join('');
 const P=[['#3f6b5c','#e08a5f','#a9c4b5'],['#1f4e5a','#ef6f5e','#d9c4ae'],['#6a58a6','#f2a65a','#cfc4ea'],['#8a5a44','#4f7c74','#d8b9a2'],['#1e5f8c','#f5b041','#a8cbe0'],['#b4566a','#5a8f86','#ebc4c6'],['#24152b','#ffb38a','#c9b3e6'],['#6f8a2f','#b5793b','#d6deb0'],['#4b4744','#c79a3e','#cfc8c0'],['#5f6b3a','#e2683c','#f7c9a8']];
