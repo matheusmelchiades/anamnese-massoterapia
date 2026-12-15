@@ -36,8 +36,8 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;padding:13px;font-weight:800;background:var(--euc);color:#fff;font-size:16px}
 .btn.o{background:transparent;color:var(--euc);border:2px solid var(--chip)}
 .btn.p{background:var(--ac)}
-.inp{border:2px solid var(--chip);border-radius:12px;padding:11px 12px;background:#fff;margin:4px 0 12px;color:var(--mut)}
-.lab{font-weight:700;font-size:14px}
+.inp{border:2px solid var(--chip);border-radius:12px;padding:12px 14px;background:#fff;margin:0 0 16px;color:var(--mut)}
+.lab{font-weight:700;font-size:14px;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{border:1.5px solid var(--chip);border-radius:999px;padding:5px 12px;font-weight:700;font-size:13px;background:#fff}
 .hs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-inline:-16px;padding-inline:16px;scroll-snap-type:x proximity}.hs::-webkit-scrollbar{display:none}.hs .chip{flex:none;scroll-snap-align:start;padding:8px 14px;font-size:14px}
@@ -155,15 +155,15 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 
 <h2 class="grp">Área do profissional<small>Com login. Funciona no celular e no computador.</small></h2>
 <section class="row">
-<figure><div class="ph"><div class="s"><div class="in" style="padding-top:40px">
+<figure><div class="ph"><div class="s"><div class="in" style="padding:48px 20px 24px">
 <div style="width:54px;height:54px;border-radius:16px;background:var(--sage);display:grid;place-items:center;margin-bottom:16px"><svg viewBox="0 0 40 40" width="34" fill="none" stroke="#3f6b5c" stroke-width="2.5" stroke-linecap="round"><path d="M10 34C14 24 20 16 30 6"/><path d="M17 23c-5-1-8-4-9-9 5 0 8 4 9 9zM22 16c5-2 7-6 7-10-5 1-7 5-7 10z" fill="#a9c4b5"/></svg></div>
-<h3 style="font-size:26px">Anamnese Massoterapia</h3><p class="mut" style="margin:4px 0 0">Suas fichas de anamnese organizadas num lugar só.</p>
-<div class="btn o" style="margin-bottom:6px;background:#fff"><svg width="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6z"/></svg>Continuar com Google</div>
-<div style="display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:700;margin:12px 0"><i style="flex:1;height:1px;background:var(--line)"></i>ou com e-mail<i style="flex:1;height:1px;background:var(--line)"></i></div>
+<h3 style="font-size:26px">Anamnese Massoterapia</h3><p class="mut" style="margin:8px 0 32px">Suas fichas de anamnese organizadas num lugar só.</p>
+<div class="btn o" style="background:#fff"><svg width="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6z"/></svg>Continuar com Google</div>
+<div style="display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:700;margin:24px 0 20px"><i style="flex:1;height:1px;background:var(--line)"></i>ou com e-mail<i style="flex:1;height:1px;background:var(--line)"></i></div>
 <div class="lab">E-mail</div><div class="inp">voce@email.com</div>
 <div class="lab">Senha</div><div class="inp">••••••••</div>
-<div class="btn">Entrar</div>
-<p class="mut" style="text-align:center;font-size:14px;margin-top:14px">Esqueci minha senha · <b style="color:var(--euc)">Criar conta</b></p>
+<div class="btn" style="margin-top:8px">Entrar</div>
+<p class="mut" style="text-align:center;font-size:14px;margin:22px 0 0">Esqueci minha senha · <b style="color:var(--euc)">Criar conta</b></p>
 </div></div></div>
 <figcaption><b>3. Login e cadastro</b>Google em primeiro, para entrar com um toque; e-mail e senha como alternativa. No cadastro, o profissional escolhe o endereço da sua página.</figcaption></figure>
 
