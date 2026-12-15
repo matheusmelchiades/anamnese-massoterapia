@@ -97,6 +97,23 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sage);border-radius:12px;padding:4px;margin:14px 0;font-weight:800;text-align:center;font-size:14px}
 .seg div{padding:8px;border-radius:9px;color:var(--euc)}
 .seg .on{background:#fff}
+.acc{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+.acc summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 14px;font-weight:800;cursor:pointer}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary i{width:26px;height:26px;border-radius:50%;background:var(--sage);color:var(--euc);display:grid;place-items:center;font-style:normal;font-size:13px;flex:none}
+.acc summary small{margin-left:auto;color:var(--mut);font-weight:700}
+.qa{padding:9px 14px;border-top:1px solid var(--line);font-size:14px}
+.qa .q{color:var(--mut);font-weight:600;font-size:13px}
+.qa .a{font-weight:800;margin-top:2px}
+.qa .a.y{color:#9b2f1f}
+.qa .f{margin-top:6px;background:var(--peach);border-radius:10px;padding:6px 10px;font-size:13px}
+.qa .f b{display:block;font-size:12px;color:#8a3f1d}
+.dots5{display:flex;gap:4px;margin-top:4px}.dots5 i{width:22px;height:8px;border-radius:4px;background:var(--line)}.dots5 i.on{background:var(--ac)}
+.pg{display:grid;grid-template-columns:1fr repeat(3,46px);gap:4px 6px;align-items:center;font-size:13px;padding:10px 14px;border-top:1px solid var(--line)}
+.pg span{text-align:center;color:var(--mut);font-size:11px;font-weight:700}
+.pg em{font-style:normal;font-weight:700}
+.pg u{justify-self:center;width:14px;height:14px;border-radius:50%;border:2px solid var(--chip)}
+.pg u.on{border:5px solid var(--ac)}
 .note{max-width:1240px;margin:0 auto;padding:30px 20px 50px;color:var(--pgmut);font-size:15px}
 .next{max-width:1240px;margin:40px auto 0;padding:0 20px}
 .next ol{padding-left:22px;max-width:70ch}
@@ -141,14 +158,14 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 <figure><div class="ph"><div class="s"><div class="in" style="padding-top:40px">
 <div style="width:54px;height:54px;border-radius:16px;background:var(--sage);display:grid;place-items:center;margin-bottom:16px"><svg viewBox="0 0 40 40" width="34" fill="none" stroke="#3f6b5c" stroke-width="2.5" stroke-linecap="round"><path d="M10 34C14 24 20 16 30 6"/><path d="M17 23c-5-1-8-4-9-9 5 0 8 4 9 9zM22 16c5-2 7-6 7-10-5 1-7 5-7 10z" fill="#a9c4b5"/></svg></div>
 <h3 style="font-size:26px">Anamnese Massoterapia</h3><p class="mut" style="margin:4px 0 0">Suas fichas de anamnese organizadas num lugar só.</p>
-<div class="seg"><div class="on">Entrar</div><div>Criar conta</div></div>
+<div class="btn o" style="margin-bottom:6px;background:#fff"><svg width="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6z"/></svg>Continuar com Google</div>
+<div style="display:flex;align-items:center;gap:10px;color:var(--mut);font-size:13px;font-weight:700;margin:12px 0"><i style="flex:1;height:1px;background:var(--line)"></i>ou com e-mail<i style="flex:1;height:1px;background:var(--line)"></i></div>
 <div class="lab">E-mail</div><div class="inp">voce@email.com</div>
 <div class="lab">Senha</div><div class="inp">••••••••</div>
-<div class="btn" style="margin-bottom:10px">Entrar</div>
-<div class="btn o"><svg width="18" viewBox="0 0 24 24"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6z"/></svg>Entrar com Google</div>
-<p class="mut" style="text-align:center;font-size:13px;margin-top:16px">Esqueci minha senha</p>
+<div class="btn">Entrar</div>
+<p class="mut" style="text-align:center;font-size:14px;margin-top:14px">Esqueci minha senha · <b style="color:var(--euc)">Criar conta</b></p>
 </div></div></div>
-<figcaption><b>3. Login e cadastro</b>E-mail e senha ou conta Google. No cadastro, o profissional escolhe o endereço da sua página.</figcaption></figure>
+<figcaption><b>3. Login e cadastro</b>Google em primeiro, para entrar com um toque; e-mail e senha como alternativa. No cadastro, o profissional escolhe o endereço da sua página.</figcaption></figure>
 
 <figure><div class="ph"><div class="s"><div class="in">
 <div class="hrow"><div class="av">SE</div><div style="flex:1"><div class="mut" style="font-size:13px">Bom dia</div><b style="font-size:18px">Studio Equilíbrio</b></div></div>
@@ -184,17 +201,15 @@ color-scheme:light;background:var(--bg);color:var(--ink);border-radius:28px;heig
 <div class="hrow" style="margin:12px 0"><div class="av" style="width:56px;height:56px;font-size:20px">MA</div><div style="flex:1"><h3 style="font-size:20px">Marina Alves</h3><div class="mut">58 anos · recebida hoje</div></div></div>
 <div class="chips" style="margin-bottom:12px"><span class="chip on">Nova</span><span class="chip">Agendada</span><span class="chip">Atendida</span></div>
 <div class="alert">⚠ Atenção: pressão alta · toma losartana · cirurgia no joelho há 2 anos</div>
-<h4>Onde sente dor</h4>
-<div class="card pain"><div>Pescoço<i style="width:100%"></i></div><div>Ombros<i style="width:60%"></i></div><div>Lombar<i style="width:60%;background:#e8a98a"></i></div><div>Cabeça<i style="width:25%;background:var(--chip)"></i></div></div>
-<h4>Rotina</h4>
-<div class="card" style="font-size:14px">Sono 2 de 5 · trabalha sentada · bebe 1 a 2 L de água · caminhada 2 a 3x por semana</div>
+<h4>Respostas da ficha</h4>
+<div id="resp"></div>
 <h4>Suas anotações</h4>
 <div class="inp" style="min-height:64px">Usar pressão média, evitar joelho direito…</div>
 <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><div class="btn">WhatsApp</div><div class="btn o">Exportar PDF</div></div>
 <p style="text-align:center;color:#9b2f1f;font-weight:700;font-size:13px;margin:14px 0 0">Apagar ficha (pedido do cliente)</p>
 </div>
 <div class="tabs" data-on="1"></div></div></div>
-<figcaption><b>6. Detalhe da ficha</b>Alertas de saúde no topo, mapa de dores em barras, status, anotações da sessão, exportar em PDF e apagar a pedido do cliente (LGPD).</figcaption></figure>
+<figcaption><b>6. Detalhe da ficha</b>Alertas de saúde no topo e todas as respostas, organizadas nas mesmas 6 partes da ficha: escolhas, escala do sono, mapa de dores e as respostas extras ("Qual?") logo abaixo de cada pergunta. Depois, status, anotações da sessão, exportar em PDF e apagar a pedido do cliente (LGPD).</figcaption></figure>
 
 <figure><div class="ph"><div class="s"><div class="in">
 <h3>Personalizar ficha</h3><div class="mut">As mudanças valem para as próximas fichas.</div>
@@ -249,6 +264,19 @@ const P=[['#3f6b5c','#e08a5f','#a9c4b5'],['#1f4e5a','#ef6f5e','#d9c4ae'],['#6a58
 document.getElementById('sw').innerHTML=P.map((c,i)=>`<div class="${i==0?'on':''}">${c.map(x=>`<i style="background:${x}"></i>`).join('')}</div>`).join('');
 const Q=[['Tem pressão alta?','Sim / Não / Não sei',1],['Tem problema no coração?','Sim / Não + qual',1],['Já teve trombose?','Sim / Não + quando',1],['Está grávida ou pode estar?','Sim / Não / Não se aplica',1],['Tem alergia a óleos ou cremes?','Sim / Não + a quê',1],['Usa marcapasso?','Pergunta nova sua',0]];
 document.getElementById('qs').innerHTML=Q.map(([q,s,on])=>`<div class="qe"><span class="g">⋮⋮</span><div class="t">${q}<small>${s}</small></div><div class="tg ${on?'':'off'}"></div></div>`).join('');
+
+const RS=[
+['Sobre você',[['Data de nascimento','12/03/1968 (58 anos)'],['Telefone','(48) 99876-5432'],['Endereço','Rua das Flores, 120, Centro'],['Profissão','Contadora']]],
+['Seu dia a dia',[['Como passa a maior parte do dia?','Sentada'],['Como anda o seu sono?','sc:2:Ruim'],['Dorme o suficiente?','Não'],['Água por dia','1 a 2 litros'],['Pratica atividade física?','Sim',[['Qual?','Caminhada'],['Vezes por semana','2 a 3 vezes'],['Há quanto tempo?','1 ano']]]]],
+['Dores e incômodos',[['pain'],['Outro lugar?','Mãos, no fim do dia']]],
+['Sua saúde',[['Pressão alta?','Sim!'],['Problema no coração?','Não'],['Trombose ou circulação?','Não'],['Já fez cirurgia?','Sim!',[['Qual e há quanto tempo?','Joelho direito, há 2 anos']]],['Toma algum remédio?','Sim!',[['Quais?','Losartana 50 mg']]],['Grávida ou pode estar?','Não se aplica'],['Alergia a óleo ou creme?','Não'],['Mais alguma coisa?','Tenho varizes leves nas pernas']]],
+['Sua massagem',[['Já fez massagem?','Sim',[['Qual tipo?','Relaxante']]],['O que busca?','Aliviar dores · Dormir melhor'],['Toque preferido','Médio']]],
+['Autorização',[['Aceite LGPD','Autorizou em 15/12 às 9:40']]]];
+const PN=[['Cabeça',1],['Pescoço',2],['Ombros',1],['Costas',0],['Lombar',1],['Ciático',0]];
+const qa=([q,a,f])=>{if(q=='pain')return `<div class="pg"><div></div><span>Nunca</span><span>Às vezes</span><span>Sempre</span>${PN.map(([n,v])=>`<em>${n}</em>${[0,1,2].map(i=>`<u class="${i==v?'on':''}"></u>`).join('')}`).join('')}</div>`;
+let A;if(a.startsWith('sc:')){const[,n,t]=a.split(':');A=`<div class="a">${n} de 5 · ${t}</div><div class="dots5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?'on':''}"></i>`).join('')}</div>`}else{const y=a.endsWith('!');A=`<div class="a ${y?'y':''}">${y?a.slice(0,-1):a}</div>`}
+return `<div class="qa"><div class="q">${q}</div>${A}${f?f.map(([x,y])=>`<div class="f"><b>${x}</b>${y}</div>`).join(''):''}</div>`};
+document.getElementById('resp').innerHTML=RS.map(([n,qs],i)=>`<details class="acc" ${i==3||i==2?'open':''}><summary><i>${i+1}</i>${n}<small>${qs.length} resp. ▾</small></summary>${qs.map(qa).join('')}</details>`).join('');
 // QR ilustrativo
 let seed=7;const r=()=>(seed=(seed*9301+49297)%233280)/233280;let q='';
 const fin=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#26302c"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#3f6b5c"/>`;
