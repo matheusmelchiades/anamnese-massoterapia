@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paletas da ficha</title>
+<meta name="claude:search" content="Dez paletas de cores para uma ficha de anamnese de massoterapia. Cada paleta mostra suas cores com código hexadecimal e uma miniatura da ficha pintada com elas. Catálogo de esquemas de cores para escolher.">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f3f1ee,#161514);--ink:light-dark(#1e1c1a,#efece8);--mut:light-dark(#6a6560,#aaa39c);--card:light-dark(#fff,#211f1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header{max-width:1240px;margin:0 auto;padding:32px 20px 4px}
+h1{font:700 clamp(28px,5vw,44px)/1.05 Figtree,sans-serif;margin:0 0 10px}
+header p{margin:0;color:var(--mut);max-width:64ch}
+.grid{max-width:1240px;margin:0 auto;padding:24px 20px 48px;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:20px}
+article{background:var(--card);border-radius:20px;overflow:hidden;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.sw{display:flex;height:64px}
+.sw div{flex:1;display:flex;align-items:flex-end;padding:6px;font-size:11px;font-weight:600}
+.info{padding:14px 16px 4px}
+.info h2{font:700 19px Figtree,sans-serif;margin:0}
+.info p{margin:2px 0 0;color:var(--mut);font-size:14px}
+.mini{margin:12px 16px 16px;border-radius:14px;overflow:hidden;font-size:13px}
+.mini .hd{padding:14px 14px 12px}
+.mini .hd b{font:700 16px Figtree,sans-serif;display:block}
+.mini .hd small{opacity:.8}
+.mini .bd{padding:12px 14px 14px}
+.mini .q{font-weight:600;margin-bottom:6px}
+.chips{display:flex;gap:6px;margin-bottom:12px}
+.chips span{padding:5px 12px;border-radius:999px;border:1.5px solid}
+.btn{display:block;text-align:center;padding:9px;border-radius:10px;font-weight:700}
+.num{font:700 13px Figtree,sans-serif;color:var(--mut)}
+</style>
+</head>
+<body>
+<header>
+<h1>10 paletas para a ficha de anamnese</h1>
+<p>Cada cartão mostra as cores (fundo, principal, apoio, destaque e texto) e uma miniatura da ficha pintada com elas. Me diz o número ou o nome da que mais gostar, ou se quer misturar duas.</p>
+</header>
+<main class="grid" id="g"></main>
+<script>
+{
+const P=[
+["Eucalipto","Verde suave e calmante, cara de spa natural",["#f2f5f0","#3f6b5c","#a9c4b5","#e08a5f","#1d2e28"]],
+["Areia e coral","Quente e acolhedor, praia no fim da tarde",["#f6ede4","#1f4e5a","#d9c4ae","#ef6f5e","#1d3a42"]],
+["Lavanda","Relaxante e delicado, aroma de óleo essencial",["#f5f2fa","#6a58a6","#cfc4ea","#f2a65a","#2a2340"]],
+["Terra e argila","Tons de pedra quente e cerâmica, bem orgânico",["#f4ece5","#8a5a44","#d8b9a2","#4f7c74","#2e211b"]],
+["Azul oceano","Fresco e limpo, transmite confiança",["#eef4f8","#1e5f8c","#a8cbe0","#f5b041","#13293a"]],
+["Rosa chá","Feminino e suave, sem ficar infantil",["#fbf1f0","#b4566a","#ebc4c6","#5a8f86","#3a1f25"]],
+["Spa à noite","Escuro e sofisticado, meia-luz de sala de massagem",["#24152b","#ffb38a","#4a3255","#c9b3e6","#f2e6f5"]],
+["Bambu","Verde-limão claro com madeira, leve e zen",["#f6f7ec","#6f8a2f","#d6deb0","#b5793b","#262b17"]],
+["Pedra quente","Cinza morno com dourado, elegante e neutro",["#f1efec","#4b4744","#cfc8c0","#c79a3e","#1f1d1b"]],
+["Pêssego e oliva","Alegre e natural, combina com plantas e luz do dia",["#fff3ea","#5f6b3a","#f7c9a8","#e2683c","#2d2a1a"]]
+];
+const lum=h=>{const n=parseInt(h.slice(1),16);return((n>>16)*299+((n>>8)&255)*587+(n&255)*114)/1000};
+const on=h=>lum(h)>150?'#1e1c1a':'#fff';
+document.getElementById('g').innerHTML=P.map(([n,d,c],i)=>{
+const[bg,pr,sup,ac,tx]=c;
+const sw=c.map(h=>`<div style="background:${h};color:${on(h)}">${h}</div>`).join('');
+return `<article><div class="sw">${sw}</div>
+<div class="info"><span class="num">${i+1}</span><h2>${n}</h2><p>${d}</p></div>
+<div class="mini" style="background:${bg};color:${tx}">
+<div class="hd" style="background:${pr};color:${on(pr)}"><small>Massoterapia</small><b>Sua ficha de anamnese</b></div>
+<div class="bd"><div class="q">Tem hipertensão?</div>
+<div class="chips"><span style="border-color:${sup}">Sim</span><span style="background:${pr};border-color:${pr};color:${on(pr)}">Não</span><span style="border-color:${sup}">Não sei</span></div>
+<span class="btn" style="background:${ac};color:${on(ac)}">Continuar</span></div></div></article>`}).join('');
+}
+</script>
+</body>
+</html>

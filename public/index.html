@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de anamnese</title>
+<script src="config.js"></script>
+<meta name="claude:search" content="Ficha de anamnese de massoterapia para o cliente preencher no celular antes da primeira sessão, com letras grandes e linguagem acolhedora. Tem dados pessoais, rotina, sono, dores por região, histórico de saúde e consentimento LGPD, e envia as respostas pelo WhatsApp. Formulário de saúde em verde sálvia e pêssego.">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fbf7f2,#171b19);--card:light-dark(#fff,#202623);--ink:light-dark(#26302c,#ece7e1);--mut:light-dark(#5f6a65,#b3aca4);
+--sage:light-dark(#e4ede7,#22312b);--euc:light-dark(#3f6b5c,#8cc2ad);--peach:light-dark(#fbe3d4,#3a2a22);--ac:light-dark(#c9683e,#f0a47e);
+--line:light-dark(#ece4da,#2e3632);--chip:light-dark(#c9d8cf,#46574f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:620px;margin:0 auto}
+.hero{background:var(--sage);padding:36px 22px 30px;position:relative;overflow:hidden}
+.hero svg{position:absolute;right:-30px;top:-20px;width:190px;height:190px;opacity:.9}
+.hero small{font-weight:700;color:var(--euc);font-size:16px}
+.hero h1{font-weight:800;font-size:clamp(32px,8vw,44px);line-height:1.08;margin:8px 0 14px;color:var(--euc);max-width:12ch;position:relative}
+.hero p{margin:0;max-width:44ch;position:relative}
+.hero ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;gap:8px;position:relative}
+.hero li{background:var(--bg);border-radius:999px;padding:6px 14px;font-size:15px;font-weight:600}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:12px 22px;border-bottom:1px solid var(--line)}
+.bar .in{display:flex;align-items:center;gap:12px;max-width:620px;margin:0 auto;font-size:15px;color:var(--mut);font-weight:600}
+.bar .t{flex:1;height:10px;background:var(--peach);border-radius:5px}
+.bar b{display:block;height:100%;width:0;background:var(--ac);border-radius:5px;transition:width .4s}
+main{padding:10px 16px 70px}
+.sec{margin-top:26px;display:none}
+.sec.cur{display:block;animation:in .35s ease}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+body.later .hero{display:none}
+.nav{display:flex;gap:12px;margin-top:26px}
+.nav #prev{flex:0 0 36%;margin:0}
+.nav #prev[hidden]{display:none}
+.sec header{display:flex;gap:14px;align-items:center;margin:0 4px 6px}
+.sec header i{flex:none;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-weight:800;font-size:19px}
+.sec:nth-of-type(odd) header i{background:var(--sage);color:var(--euc)}
+.sec:nth-of-type(even) header i{background:var(--peach);color:var(--ac)}
+.sec h2{font-size:23px;font-weight:800;margin:0;line-height:1.2}
+.sec .intro{margin:0 4px 14px;color:var(--mut)}
+.card{background:var(--card);border-radius:22px;padding:22px 20px;border:1px solid var(--line)}
+.q{padding:18px 0;border-top:1px solid var(--line)}
+.q:first-child{border-top:0;padding-top:0}.q:last-child{padding-bottom:0}
+.l{display:block;font-weight:700;font-size:19px;margin-bottom:12px;line-height:1.35}
+.l small{font-weight:600;font-size:14px;color:var(--mut);margin-left:6px}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;font-size:18px;padding:14px 16px;border-radius:14px;border:2px solid var(--chip);background:var(--bg);color:inherit;min-height:56px}
+input::placeholder,textarea::placeholder{color:var(--mut);opacity:.8}
+textarea{min-height:96px;resize:vertical}
+input:focus-visible,textarea:focus-visible,.chips label:has(input:focus-visible),.consent:has(input:focus-visible){outline:3px solid var(--ac);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{position:relative;display:inline-flex;align-items:center;gap:8px;min-height:52px;padding:10px 20px;border-radius:16px;border:2px solid var(--chip);background:var(--bg);cursor:pointer;user-select:none;font-weight:600}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--euc);border-color:var(--euc);color:light-dark(#fff,#13201b)}
+.chips label:has(input:checked)::before{content:"✓";font-weight:800}
+.scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.scale label{padding:8px 2px;justify-content:center;flex-direction:column;min-height:78px;font-size:13px;gap:2px;text-align:center;line-height:1.2}
+.scale label b{font-size:26px;line-height:1}
+.scale label:has(input:checked)::before{content:none}
+.follow{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--peach);display:none}
+.follow.on{display:block}
+.follow .l{font-size:17px;margin-bottom:8px}
+.follow .sub+.sub{margin-top:14px}
+.pain .row{padding:12px 0;border-top:1px dashed var(--line)}
+.pain .row:first-child{border-top:0;padding-top:0}
+.pain .row>span{display:block;font-weight:700;margin-bottom:8px}
+.pain .chips label{min-height:46px;padding:8px 16px}
+.consent{display:flex;gap:14px;align-items:flex-start;cursor:pointer;font-weight:600}
+.consent input{width:28px;height:28px;accent-color:#3f6b5c;flex:none;margin-top:2px}
+.lgpd{font-size:16px;color:var(--mut);margin:14px 0 0}
+button,.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;font:800 19px Nunito,sans-serif;padding:16px;border-radius:18px;border:0;background:#3f6b5c;color:#fff;cursor:pointer;text-decoration:none;min-height:60px}
+button.sec2{background:transparent;color:var(--euc);border:2px solid var(--chip);margin-top:12px;font-size:17px}
+.err{color:light-dark(#b23a2a,#ff9b8a);font-size:16px;font-weight:600;margin-top:10px;display:none}
+.q.bad .err{display:block}
+.q.bad input[type=text],.q.bad input[type=tel]{border-color:light-dark(#b23a2a,#ff9b8a)}
+.end{margin-top:30px;text-align:center}
+.end p{color:var(--mut);font-size:16px;margin:12px 0 0}
+#done{display:none;margin-top:30px}
+#done.on{display:block}
+#done h2{font-size:28px;font-weight:800;margin:0 0 8px;color:var(--euc)}
+#done .btn{background:#25a35a}
+#done pre{white-space:pre-wrap;font:16px/1.5 Nunito,sans-serif;background:var(--bg);border-radius:14px;padding:16px;max-height:320px;overflow:auto}
+summary{cursor:pointer;font-weight:700;color:var(--euc);padding:12px 0}
+.ok{color:var(--euc);font-weight:700;min-height:1.6em;text-align:center;margin:10px 0 0}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="120" cy="80" r="70" fill="#fbe3d4"/><g fill="none" stroke="#3f6b5c" stroke-width="3" stroke-linecap="round"><path d="M70 190C90 140 110 100 150 40"/><path d="M98 125c-22-4-36-18-40-38 22 2 36 16 40 38z" fill="#a9c4b5"/><path d="M112 98c20-8 30-24 30-44-20 6-30 22-30 44z" fill="#a9c4b5"/><path d="M128 72c-16-10-22-26-18-44 16 10 22 26 18 44z" fill="#cfe0d6"/><path d="M84 158c-20 2-36-8-44-26 20-2 36 8 44 26z" fill="#cfe0d6"/></g></svg>
+<small id="marca"></small>
+<h1>Que bom ter você aqui!</h1>
+<p>Antes da sua primeira sessão, gostaria de conhecer um pouco de você e da sua saúde. Assim preparo uma massagem segura e do jeitinho que você precisa.</p>
+<ul><li>Cerca de 5 minutos</li><li>Responda no seu tempo</li><li>Tudo fica em sigilo</li></ul>
+</div></header>
+<div class="bar"><div class="in"><span id="pt">Parte 1 de 6</span><div class="t"><b id="pg"></b></div></div></div>
+<main class="wrap">
+<form name="anamnese" data-netlify="true" netlify-honeypot="bot-field" hidden><input type="hidden" name="form-name" value="anamnese"><input name="nome"><input name="nascimento"><input name="telefone"><textarea name="ficha"></textarea><input name="bot-field"></form>
+<form id="f" novalidate></form>
+<section id="done" class="card">
+<h2 id="thx">Muito obrigada! 🌿</h2>
+<p id="msg"></p>
+<a id="wa" class="btn" href="#" target="_blank" rel="noopener">Enviar pelo WhatsApp</a>
+<button type="button" class="sec2" id="cp">Copiar minhas respostas</button>
+<p class="ok" id="okmsg" aria-live="polite"></p>
+<details><summary>Ver minhas respostas</summary><pre id="txt"></pre></details>
+<button type="button" class="sec2" id="back">Quero corrigir alguma resposta</button>
+</section>
+</main>
+<script>
+{
+// Configuração do profissional: edite o arquivo config.js
+const C=Object.assign({nome:'',artigo:'a',marca:'Massoterapia',whatsapp:''},window.ANAMNESE_CONFIG||{});
+const QUEM=C.nome?`${C.artigo} ${C.nome}`:'a profissional';
+const WHATS=String(C.whatsapp).replace(/\D/g,'');
+const SHEET_URL='';
+document.getElementById('marca').textContent=C.marca;
+document.title=`Ficha de anamnese · ${C.marca}`;
+document.getElementById('thx').textContent=`Muito ${C.artigo=='o'?'obrigado':'obrigada'}! 🌿`;
+const COL={nome:'Nome',nasc:'Nascimento',tel:'Telefone',end:'Endereço',prof:'Profissão',pos:'Posição no dia',pos_o:'Posição (outra)',sono:'Sono (1 a 5)',sono_ok:'Sono suficiente',agua:'Água por dia',ativ:'Atividade física',ativ_q:'Atividade: qual',ativ_f:'Atividade: vezes por semana',ativ_t:'Atividade: há quanto tempo',dor_o:'Outras dores',has:'Hipertensão',card:'Problema no coração',card_q:'Coração: qual',trom:'Trombose',trom_q:'Trombose: quando',cir:'Cirurgia',cir_q:'Cirurgia: qual e quando',med:'Remédios',med_q:'Remédios: quais',grav:'Gestante',grav_q:'Gestação: semanas',alerg:'Alergia',alerg_q:'Alergia: a quê',doenca:'Outras condições de saúde',massa:'Já fez massagem',massa_q:'Massagem: tipo',obj:'O que busca',pressao:'Toque preferido'};
+const SN=['Sim','Não'];
+const S=[
+['Sobre você','Seus dados básicos para eu entrar em contato.',[
+{id:'nome',l:'Qual é o seu nome?',t:'text',r:1,ac:'name',ph:'Nome completo'},
+{id:'nasc',l:'Data de nascimento',t:'date',r:1,ph:'dd/mm/aaaa'},
+{id:'tel',l:'Telefone ou WhatsApp',t:'tel',r:1,ac:'tel',ph:'(00) 00000-0000'},
+{id:'end',l:'Endereço',t:'text',ac:'street-address',ph:'Rua, número, bairro e cidade',op:1},
+{id:'prof',l:'Profissão',t:'text',op:1}]],
+['Seu dia a dia','Sua rotina diz muito sobre onde o corpo acumula tensão.',[
+{id:'pos',l:'Como você passa a maior parte do dia?',t:'ch',o:['Sentada(o)','Em pé','Andando','Um pouco de tudo','Outra'],f:{when:['Outra'],q:[{id:'pos_o',l:'Pode contar como é?'}]}},
+{id:'sono',l:'Como anda o seu sono?',t:'sc',o:['Muito ruim','Ruim','Regular','Bom','Ótimo']},
+{id:'sono_ok',l:'Sente que dorme o suficiente?',t:'ch',o:SN},
+{id:'agua',l:'Quanta água costuma beber por dia?',t:'ch',o:['Menos de 1 litro','1 a 2 litros','2 a 3 litros','Mais de 3 litros']},
+{id:'ativ',l:'Pratica alguma atividade física?',t:'ch',o:SN,f:{when:['Sim'],q:[{id:'ativ_q',l:'Qual atividade?',ph:'Ex.: caminhada, pilates, hidroginástica'},{id:'ativ_f',l:'Quantas vezes por semana?',t:'ch',o:['1 vez','2 a 3 vezes','4 ou mais']},{id:'ativ_t',l:'Há quanto tempo pratica?'}]}}]],
+['Dores e incômodos','Marque com que frequência sente dor em cada parte do corpo.',[
+{id:'dor',t:'pain',rows:['Cabeça','Pescoço','Ombros','Costas','Lombar (parte baixa das costas)','Ciático (dor que desce pela perna)'],cols:['Nunca','Às vezes','Sempre']},
+{id:'dor_o',l:'Sente dor ou incômodo em outro lugar?',t:'text',ph:'Ex.: joelhos, mãos, pés',op:1}]],
+['Sua saúde','Essas perguntas são importantes para a sua segurança durante a massagem.',[
+{id:'has',l:'Tem pressão alta?',t:'ch',o:['Sim','Não','Não sei']},
+{id:'card',l:'Tem algum problema no coração?',t:'ch',o:SN,f:{when:['Sim'],q:[{id:'card_q',l:'Qual?'}]}},
+{id:'trom',l:'Já teve trombose ou problema de circulação?',t:'ch',o:SN,f:{when:['Sim'],q:[{id:'trom_q',l:'Quando foi?'}]}},
+{id:'cir',l:'Já fez alguma cirurgia?',t:'ch',o:SN,f:{when:['Sim'],q:[{id:'cir_q',l:'Qual e há quanto tempo?'}]}},
+{id:'med',l:'Toma algum remédio?',t:'ch',o:SN,f:{when:['Sim'],q:[{id:'med_q',l:'Quais?'}]}},
+{id:'grav',l:'Está grávida ou pode estar?',t:'ch',o:['Sim','Não','Não se aplica'],f:{when:['Sim'],q:[{id:'grav_q',l:'De quantas semanas?'}]}},
+{id:'alerg',l:'Tem alergia a algum óleo, creme ou perfume?',t:'ch',o:SN,f:{when:['Sim'],q:[{id:'alerg_q',l:'A quê?'}]}},
+{id:'doenca',l:'Tem mais alguma coisa sobre sua saúde que eu deva saber?',t:'area',op:1,ph:'Ex.: diabetes, osteoporose, fibromialgia, varizes...'}]],
+['Sua massagem','Para eu preparar uma sessão do seu jeito.',[
+{id:'massa',l:'Já fez massagem antes?',t:'ch',o:SN,f:{when:['Sim'],q:[{id:'massa_q',l:'Qual tipo?',ph:'Ex.: relaxante, drenagem, terapêutica'}]}},
+{id:'obj',l:'O que você gostaria de sentir depois da sessão?',t:'multi',hint:'Pode marcar mais de uma',o:['Relaxar','Aliviar dores','Desinchar','Dormir melhor','Recuperar do treino','Outro']},
+{id:'pressao',l:'Que tipo de toque prefere?',t:'ch',o:['Suave','Médio','Firme','Ainda não sei']}]]
+];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const chips=(id,label,o,type='radio',cls='chips')=>`<div class="${cls}" role="${type=='radio'?'radiogroup':'group'}" aria-label="${esc(label)}">${o.map((v,i)=>`<label><input type="${type}" name="${id}" value="${esc(v)}">${cls=='chips scale'?`<b>${i+1}</b>${esc(v)}`:esc(v)}</label>`).join('')}</div>`;
+const field=q=>{
+const t=q.t||'text';
+if(t=='ch')return chips(q.id,q.l,q.o);
+if(t=='multi')return chips(q.id,q.l,q.o,'checkbox');
+if(t=='sc')return chips(q.id,q.l,q.o,'radio','chips scale');
+if(t=='area')return `<textarea id="${q.id}" name="${q.id}" placeholder="${esc(q.ph||'')}"></textarea>`;
+if(t=='pain')return `<div class="pain">${q.rows.map((r,i)=>`<div class="row"><span>${esc(r)}</span>${chips(q.id+'_'+i,r,q.cols)}</div>`).join('')}</div>`;
+const it=t=='date'?'text" inputmode="numeric" maxlength="10':t;
+return `<input type="${it}" id="${q.id}" name="${q.id}" ${q.ac?`autocomplete="${q.ac}"`:''} ${q.ph?`placeholder="${esc(q.ph)}"`:''}>`;
+};
+const grouped=q=>['ch','multi','sc','pain'].includes(q.t);
+const qhtml=q=>`<div class="q" data-q="${q.id}">${q.l?`<label class="l" ${grouped(q)?'':`for="${q.id}"`}>${esc(q.l)}${q.op?'<small>(opcional)</small>':''}${q.hint?`<small>(${q.hint})</small>`:''}</label>`:''}${field(q)}${q.f?`<div class="follow" data-for="${q.id}">${q.f.q.map(s=>`<div class="sub"><label class="l" for="${s.id}">${esc(s.l)}</label>${field(s)}</div>`).join('')}</div>`:''}${q.r?'<div class="err">Esse campo ficou em branco. Pode preencher, por favor?</div>':''}</div>`;
+const N=S.length+1;
+const F=document.getElementById('f');
+F.innerHTML=S.map(([n,intro,qs],i)=>`<section class="sec" data-s="${i}"><header><i>${i+1}</i><h2>${n}</h2></header><p class="intro">${intro}</p><div class="card">${qs.map(qhtml).join('')}</div></section>`).join('')+
+`<section class="sec" data-s="${S.length}"><header><i>${N}</i><h2>Sua autorização</h2></header><p class="intro">Último passo, prometo.</p><div class="card"><div class="q" data-q="lgpd"><label class="consent"><input type="checkbox" name="lgpd" value="Sim">Confirmo que as informações são verdadeiras e autorizo ${QUEM} a usá-las somente para cuidar do meu atendimento.</label><p class="lgpd">Seus dados de saúde ficam em sigilo, como manda a Lei Geral de Proteção de Dados (LGPD). Não são compartilhados com ninguém, e você pode pedir para corrigir ou apagar quando quiser.</p><div class="err">Marque a caixinha acima para podermos continuar.</div></div></div></section>
+<div class="nav"><button type="button" class="sec2" id="prev">Voltar</button><button type="submit" id="next">Próximo</button></div><div class="end"><p id="endp"></p></div>`;
+const all=S.flatMap(s=>s[2]);
+const val=n=>{const els=[...F.elements].filter(e=>e.name==n);if(!els.length)return'';const e=els[0];if(e.type=='radio')return(els.find(x=>x.checked)||{}).value||'';if(e.type=='checkbox')return els.filter(x=>x.checked).map(x=>x.value).join(', ');return e.value.trim()};
+const answered=q=>q.t=='pain'?q.rows.some((_,i)=>val(q.id+'_'+i)):!!val(q.id);
+const sync=()=>{
+for(const q of all)if(q.f)F.querySelector(`[data-for="${q.id}"]`).classList.toggle('on',q.f.when.includes(val(q.id)));
+};
+let step=0;
+const secs=[...F.querySelectorAll('.sec')];
+const show=scroll=>{
+secs.forEach((s,i)=>s.classList.toggle('cur',i==step));
+document.body.classList.toggle('later',step>0);
+document.getElementById('prev').hidden=step==0;
+const last=step==N-1;
+document.getElementById('next').textContent=step==0?'Começar':last?'Concluir minha ficha':'Próximo';
+document.getElementById('endp').textContent=last?'Na próxima tela você envia tudo pelo WhatsApp.':'Se precisar parar, suas respostas ficam guardadas neste celular.';
+document.getElementById('pt').textContent=`Parte ${step+1} de ${N}`;
+document.getElementById('pg').style.width=Math.round((step+1)/N*100)+'%';
+if(scroll)window.scrollTo({top:0,behavior:'smooth'});
+};
+const check=qs=>{let first=null;for(const q of qs){if(!val(q.id)){const el=F.querySelector(`[data-q="${q.id}"]`);el.classList.add('bad');first=first||el}}
+if(first){first.scrollIntoView({behavior:'smooth',block:'center'});const i=first.querySelector('input');if(i)i.focus({preventScroll:true})}return!first};
+document.getElementById('prev').addEventListener('click',()=>{if(step>0){step--;show(1)}});
+const dateEl=F.querySelector('#nasc');
+dateEl.addEventListener('input',()=>{const d=dateEl.value.replace(/\D/g,'').slice(0,8);dateEl.value=[d.slice(0,2),d.slice(2,4),d.slice(4)].filter(Boolean).join('/')});
+const KEY='anamnese-rascunho';
+const save=()=>{try{const o={};for(const e of F.elements){if(!e.name)continue;if(e.type=='radio'||e.type=='checkbox'){if(e.checked)(o[e.name]=o[e.name]||[]).push(e.value)}else o[e.name]=e.value}localStorage.setItem(KEY,JSON.stringify(o))}catch(_){}};
+try{const o=JSON.parse(localStorage.getItem(KEY)||'{}');for(const e of F.elements){if(!(e.name in o))continue;if(e.type=='radio'||e.type=='checkbox')e.checked=o[e.name].includes(e.value);else e.value=o[e.name]}}catch(_){}
+F.addEventListener('input',e=>{const q=e.target.closest('.q');if(q)q.classList.remove('bad');sync();save()});
+const text=()=>{
+const out=[`*Ficha de anamnese · ${C.marca}*`,''];
+for(const[n,,qs]of S){const st=out.length;out.push(`*${n}*`);
+for(const q of qs){
+if(q.t=='pain'){q.rows.forEach((r,i)=>{const v=val(q.id+'_'+i);if(v)out.push(`• Dor em ${r.toLowerCase()}: ${v}`)});continue}
+let v=val(q.id);if(!v)continue;
+if(q.t=='sc')v=`${q.o.indexOf(v)+1} de 5 (${v})`;
+out.push(`• ${q.l} ${v}`);
+if(q.f&&q.f.when.includes(val(q.id)))for(const s of q.f.q){const sv=val(s.id);if(sv)out.push(`   ${s.l} ${sv}`)}
+}if(out.length==st+1)out.pop();else out.push('')}
+out.push('✔ Autorizo o uso destes dados somente para o meu atendimento (LGPD).');
+return out.join('\n');
+};
+let sending=false;
+F.addEventListener('submit',async e=>{
+e.preventDefault();
+if(sending)return;
+if(step<N-1){if(!check(S[step][2].filter(q=>q.r)))return;step++;show(1);return}
+for(let i=0;i<S.length;i++)if(S[i][2].some(q=>q.r&&!val(q.id))){step=i;show(0);check(S[i][2].filter(q=>q.r));return}
+if(!check([{id:'lgpd'}]))return;
+const t=text();
+document.getElementById('txt').textContent=t;
+document.getElementById('wa').href=`https://wa.me/${WHATS}?text=${encodeURIComponent(t)}`;
+// Salva no Netlify Forms (painel + e-mail). Fora do Netlify a chamada falha e fica só o WhatsApp.
+const nb=document.getElementById('next');sending=true;nb.textContent='Enviando...';
+let saved=false;
+if(SHEET_URL){const row={};for(const q of all){if(q.t=='pain'){q.rows.forEach((r,i)=>row['Dor: '+r.split(' (')[0]]=val(q.id+'_'+i));continue}
+let v=val(q.id);if(q.t=='sc'&&v)v=(q.o.indexOf(v)+1)+' ('+v+')';row[COL[q.id]||q.id]=v;if(q.f)for(const s2 of q.f.q)row[COL[s2.id]||s2.id]=q.f.when.includes(val(q.id))?val(s2.id):''}
+row['Autorizou LGPD']='Sim';
+try{await fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(row)});saved=true}catch(_){}}
+try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:new URLSearchParams({'form-name':'anamnese',nome:val('nome'),nascimento:val('nasc'),telefone:val('tel'),ficha:t}).toString()});saved=saved||r.ok}catch(_){}
+sending=false;show(0);
+document.getElementById('msg').textContent=saved?`Sua ficha já chegou para ${QUEM}. Se quiser, avise também pelo WhatsApp, com as respostas já escritas:`:`Falta só um passo: enviar suas respostas para ${QUEM}. Toque no botão abaixo. O WhatsApp vai abrir com a mensagem já escrita, é só apertar enviar.`;
+if(saved)try{localStorage.removeItem(KEY)}catch(_){}
+F.style.display='none';document.querySelector('.bar').style.display='none';
+const d=document.getElementById('done');d.classList.add('on');d.scrollIntoView({block:'start'});
+});
+document.getElementById('cp').addEventListener('click',async()=>{const m=document.getElementById('okmsg');try{await navigator.clipboard.writeText(document.getElementById('txt').textContent);m.textContent=`Pronto, copiado! Agora é só colar na conversa com ${QUEM}.`}catch(_){m.textContent='Não consegui copiar. Toque em "Ver minhas respostas" e copie o texto.'}});
+document.getElementById('back').addEventListener('click',()=>{document.getElementById('done').classList.remove('on');F.style.display='';document.querySelector('.bar').style.display='';F.scrollIntoView()});
+sync();show(0);
+}
+</script>
+</body>
+</html>

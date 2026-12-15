@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ficha de anamnese, estilos</title>
+<meta name="claude:search" content="Três propostas visuais para uma ficha de anamnese de massoterapia que o cliente preenche no celular. Cada estilo aparece numa moldura de telefone com perguntas de saúde, botões sim e não, escala de sono e mapa de dores. Comparação de layouts de formulário mobile.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#efe9e3,#17130f);--ink:light-dark(#241c17,#f1e9e1);--mut:light-dark(#6d6058,#b7a99d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+header.top{max-width:1240px;margin:0 auto;padding:32px 20px 8px}
+header.top h1{font:600 clamp(28px,5vw,44px)/1.05 Figtree,sans-serif;margin:0 0 10px}
+header.top p{margin:0;color:var(--mut);max-width:62ch}
+.row{max-width:1240px;margin:0 auto;padding:24px 20px 48px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:28px;align-items:start}
+figure{margin:0}
+figcaption{margin-top:14px}
+figcaption b{font:700 19px Figtree,sans-serif;display:block}
+figcaption span{color:var(--mut);font-size:15px}
+.phone{width:100%;max-width:360px;margin:0 auto;border-radius:38px;padding:10px;background:#111;box-shadow:0 18px 40px rgba(0,0,0,.22)}
+.scr{border-radius:30px;overflow:hidden;height:700px;overflow-y:auto;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+.q{margin:0 0 18px}
+.q>label,.q>.l{display:block;font-weight:600;margin-bottom:8px;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{padding:9px 16px;border-radius:999px;font-size:15px;border:1.5px solid currentColor;opacity:.85}
+.chips span.on{opacity:1}
+input.t{width:100%;font:inherit;font-size:16px;padding:12px 14px;border-radius:12px;border:1.5px solid;background:transparent;color:inherit}
+.scale{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;text-align:center;font-size:12px}
+.scale i{display:block;font-style:normal;font-size:18px;font-weight:700;padding:10px 0;border-radius:12px;border:1.5px solid;margin-bottom:4px}
+table.pain{width:100%;border-collapse:collapse;font-size:14px}
+table.pain td{padding:8px 2px;border-bottom:1px solid}
+table.pain td+td{text-align:center;width:22%}
+.dot{display:inline-block;width:22px;height:22px;border-radius:50%;border:2px solid;vertical-align:middle}
+.dot.on{border-width:7px}
+.btn{display:block;width:100%;text-align:center;padding:15px;border-radius:14px;font-weight:700;font-size:16px;margin-top:10px}
+.follow{margin:10px 0 0 14px;padding-left:12px;border-left:3px solid}
+.follow small{display:block;margin-bottom:6px;font-size:13px}
+
+/* A: Calma */
+.a{background:#f6ede4;color:#1d3a42;font-family:Inter,sans-serif}
+.a .hero{background:#1f4e5a;color:#f6ede4;padding:34px 22px 26px}
+.a .hero small{opacity:.8;font-size:13px}
+.a .hero h2{font:700 28px/1.1 Figtree,sans-serif;margin:6px 0 8px}
+.a .hero p{margin:0;font-size:14px;opacity:.9}
+.a .prog{height:6px;background:#ffffff33;border-radius:3px;margin-top:18px}.a .prog b{display:block;height:100%;width:62%;background:#ef6f5e;border-radius:3px}
+.a .body{padding:22px}
+.a h3{font:700 18px Figtree,sans-serif;margin:0 0 14px;color:#1f4e5a}
+.a .card{background:#fff;border-radius:18px;padding:18px;margin-bottom:16px;box-shadow:0 2px 0 #e6d8ca}
+.a .chips span{color:#1f4e5a}
+.a .chips span.on{background:#1f4e5a;color:#fff;border-color:#1f4e5a}
+.a input.t{border-color:#d8c8b8}
+.a .follow{border-color:#ef6f5e}.a .follow small{color:#a2483b}
+.a .scale i{border-color:#d8c8b8;color:#1f4e5a}.a .scale i.on{background:#ef6f5e;border-color:#ef6f5e;color:#fff}
+.a table.pain td{border-color:#eadccf}.a .dot{border-color:#c3b2a2}.a .dot.on{border-color:#ef6f5e}
+.a .btn{background:#ef6f5e;color:#fff}
+
+/* B: Spa à noite */
+.b{background:#24152b;color:#f2e6f5;font-family:Inter,sans-serif}
+.b .hero{padding:40px 24px 18px;text-align:center}
+.b .hero svg{width:54px;height:54px}
+.b .hero h2{font:500 30px/1.1 Fraunces,serif;margin:10px 0 6px;color:#ffd2b8}
+.b .hero p{margin:0;font-size:14px;color:#cdb8d6}
+.b .steps{display:flex;justify-content:center;gap:6px;margin-top:16px}.b .steps i{width:26px;height:4px;border-radius:2px;background:#4a3255}.b .steps i.on{background:#ffb38a}
+.b .body{padding:10px 22px 26px}
+.b h3{font:500 20px Fraunces,serif;margin:18px 0 14px;color:#ffd2b8}
+.b .chips span{color:#cdb8d6;border-color:#5b4166}
+.b .chips span.on{background:#ffb38a;color:#24152b;border-color:#ffb38a}
+.b input.t{border-color:#5b4166;background:#2f1d38}
+.b .follow{border-color:#ffb38a}.b .follow small{color:#ffb38a}
+.b .scale i{border-color:#5b4166}.b .scale i.on{background:#c9b3e6;color:#24152b;border-color:#c9b3e6}
+.b table.pain td{border-color:#3d2847}.b .dot{border-color:#6e5379}.b .dot.on{border-color:#ffb38a}
+.b .btn{background:#ffb38a;color:#24152b}
+.b .q{padding-bottom:14px;border-bottom:1px solid #3d2847}
+
+/* C: Uma pergunta por vez */
+.c{background:#fff;color:#16182b;font-family:Manrope,sans-serif;display:flex;flex-direction:column;min-height:700px}
+.c .bar{display:flex;align-items:center;gap:12px;padding:22px 22px 0;font-size:13px;color:#6b6f8a}
+.c .bar .track{flex:1;height:8px;background:#ecedf7;border-radius:4px}.c .bar .track b{display:block;height:100%;width:45%;background:#4b5bdc;border-radius:4px}
+.c .main{flex:1;padding:40px 24px 20px}
+.c .main small{color:#4b5bdc;font-weight:800;font-size:13px}
+.c .main h2{font:800 30px/1.12 Manrope,sans-serif;margin:8px 0 10px}
+.c .main p{color:#6b6f8a;margin:0 0 26px;font-size:15px}
+.c .opt{display:flex;align-items:center;gap:14px;padding:16px;border:2px solid #e3e5f3;border-radius:16px;margin-bottom:10px;font-weight:600}
+.c .opt.on{border-color:#4b5bdc;background:#f0f2ff}
+.c .opt i{width:30px;height:30px;border-radius:9px;background:#ecedf7;display:grid;place-items:center;font-style:normal;font-size:13px;color:#4b5bdc;font-weight:800}
+.c .opt.on i{background:#4b5bdc;color:#fff}
+.c input.t{border-color:#4b5bdc;margin-top:4px}
+.c .follow{border-color:#4b5bdc;margin-left:0}.c .follow small{color:#4b5bdc;font-weight:700}
+.c .nav{display:flex;gap:10px;padding:0 24px 26px}
+.c .nav .btn{margin:0}
+.c .back{background:#ecedf7;color:#16182b;flex:0 0 30%}
+.c .next{background:#4b5bdc;color:#fff}
+
+.note{max-width:1240px;margin:0 auto;padding:0 20px 48px;color:var(--mut);font-size:14px}
+</style>
+</head>
+<body>
+<header class="top">
+<h1>Ficha de anamnese: três estilos</h1>
+<p>Mesmo conteúdo, três jeitos de apresentar. Role dentro de cada celular para ver mais. Escolha um (ou misture: cores de um, formato de outro) e eu monto o formulário completo nele.</p>
+</header>
+
+<section class="row">
+<figure>
+<div class="phone"><div class="scr a">
+<div class="hero"><small>Massoterapia</small><h2>Antes da sua primeira sessão</h2><p>Leva uns 4 minutos. Suas respostas ficam só com a terapeuta.</p><div class="prog"><b></b></div></div>
+<div class="body">
+<h3>3 de 5 · Sua saúde</h3>
+<div class="card">
+<div class="q"><span class="l">Tem hipertensão?</span><div class="chips"><span>Sim</span><span class="on">Não</span><span>Não sei</span></div></div>
+<div class="q"><span class="l">Já fez alguma cirurgia?</span><div class="chips"><span class="on">Sim</span><span>Não</span></div>
+<div class="follow"><small>Qual e há quanto tempo?</small><input class="t" value="Joelho, há 2 anos" aria-label="Qual cirurgia"></div></div>
+<div class="q" style="margin:0"><span class="l">Toma algum medicamento?</span><div class="chips"><span>Sim</span><span class="on">Não</span></div></div>
+</div>
+<h3>Seu sono</h3>
+<div class="card"><div class="q" style="margin:0"><span class="l">Como você classifica seu sono?</span>
+<div class="scale"><div><i>1</i>Ruim</div><div><i>2</i></div><div><i class="on">3</i>Ok</div><div><i>4</i></div><div><i>5</i>Ótimo</div></div></div></div>
+<h3>Onde sente dor?</h3>
+<div class="card"><table class="pain"><tr><td></td><td>Não</td><td>Às vezes</td><td>Sempre</td></tr>
+<tr><td>Cabeça</td><td><span class="dot"></span></td><td><span class="dot on"></span></td><td><span class="dot"></span></td></tr>
+<tr><td>Pescoço</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot on"></span></td></tr>
+<tr><td>Ombros</td><td><span class="dot"></span></td><td><span class="dot on"></span></td><td><span class="dot"></span></td></tr>
+<tr><td>Costas</td><td><span class="dot on"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td></tr>
+<tr><td>Ciático</td><td><span class="dot on"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td></tr></table></div>
+<span class="btn">Continuar</span>
+</div></div></div>
+<figcaption><b>A · Calma</b><span>Cartões claros em tons de areia, cabeçalho azul petróleo e coral para o que importa. Seções curtas com barra de progresso. Acolhedor e fácil de ler no sol.</span></figcaption>
+</figure>
+
+<figure>
+<div class="phone"><div class="scr b">
+<div class="hero">
+<svg viewBox="0 0 54 54" fill="none" stroke="#ffb38a" stroke-width="2"><path d="M27 8c6 8 6 16 0 24-6-8-6-16 0-24z"/><path d="M27 32c-8-2-14-8-16-16 8 0 14 5 16 16zM27 32c8-2 14-8 16-16-8 0-14 5-16 16z"/><path d="M10 42h34"/></svg>
+<h2>Sua ficha de bem-estar</h2><p>Massoterapia</p>
+<div class="steps"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div></div>
+<div class="body">
+<h3>Sua saúde</h3>
+<div class="q"><span class="l">Tem hipertensão?</span><div class="chips"><span>Sim</span><span class="on">Não</span><span>Não sei</span></div></div>
+<div class="q"><span class="l">Já fez alguma cirurgia?</span><div class="chips"><span class="on">Sim</span><span>Não</span></div>
+<div class="follow"><small>Qual e há quanto tempo?</small><input class="t" value="Joelho, há 2 anos" aria-label="Qual cirurgia"></div></div>
+<div class="q"><span class="l">Toma algum medicamento?</span><div class="chips"><span>Sim</span><span class="on">Não</span></div></div>
+<h3>Seu sono</h3>
+<div class="q"><span class="l">Como você classifica seu sono?</span>
+<div class="scale"><div><i>1</i>Ruim</div><div><i>2</i></div><div><i class="on">3</i>Ok</div><div><i>4</i></div><div><i>5</i>Ótimo</div></div></div>
+<h3>Onde sente dor?</h3>
+<table class="pain"><tr><td></td><td>Não</td><td>Às vezes</td><td>Sempre</td></tr>
+<tr><td>Cabeça</td><td><span class="dot"></span></td><td><span class="dot on"></span></td><td><span class="dot"></span></td></tr>
+<tr><td>Pescoço</td><td><span class="dot"></span></td><td><span class="dot"></span></td><td><span class="dot on"></span></td></tr>
+<tr><td>Ombros</td><td><span class="dot"></span></td><td><span class="dot on"></span></td><td><span class="dot"></span></td></tr>
+<tr><td>Costas</td><td><span class="dot on"></span></td><td><span class="dot"></span></td><td><span class="dot"></span></td></tr></table>
+<span class="btn">Continuar</span>
+</div></div></div>
+<figcaption><b>B · Spa à noite</b><span>Fundo berinjela escuro, títulos com serifa e pêssego de destaque. Clima de sala de massagem à meia-luz, mais sofisticado e com cara de marca.</span></figcaption>
+</figure>
+
+<figure>
+<div class="phone"><div class="scr c">
+<div class="bar"><span>Pergunta 9 de 20</span><div class="track"><b></b></div></div>
+<div class="main">
+<small>Sua saúde</small>
+<h2>Já fez alguma cirurgia?</h2>
+<p>Isso ajuda a terapeuta a adaptar a pressão e as regiões da massagem.</p>
+<div class="opt on"><i>A</i>Sim</div>
+<div class="follow"><small>Qual e há quanto tempo?</small><input class="t" value="Joelho, há 2 anos" aria-label="Qual cirurgia"></div>
+<div class="opt" style="margin-top:12px"><i>B</i>Não</div>
+</div>
+<div class="nav"><span class="btn back">Voltar</span><span class="btn next">Próxima</span></div>
+</div></div>
+<figcaption><b>C · Uma pergunta por vez</b><span>Branco limpo, uma pergunta grande por tela, no estilo Typeform. Parece mais rápido e menos cansativo, mas o cliente não vê a ficha inteira de uma vez.</span></figcaption>
+</figure>
+</section>
+<p class="note">Respostas e textos acima são só exemplo para mostrar o visual.</p>
+</body>
+</html>
