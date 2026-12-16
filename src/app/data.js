@@ -7,9 +7,25 @@ import { validSlug } from '../shared/util.js';
 export const state = { user: null, profile: null, fichas: null, fichasErr: null, listeners: new Set() };
 export const notify = () => state.listeners.forEach(f => f());
 
+// O perfil (página pública e perguntas, sem dados de clientes) fica guardado no aparelho
+// para a área abrir na hora; a versão do servidor chega logo depois.
+const CACHE = uid => `am-perfil-${uid}`;
+export function cachedProfile(uid) {
+  try { return JSON.parse(localStorage.getItem(CACHE(uid)) || 'null'); } catch { return null; }
+}
+function remember(uid) {
+  try {
+    if (!state.profile) return localStorage.removeItem(CACHE(uid));
+    const { createdAt, updatedAt, ...p } = state.profile;
+    localStorage.setItem(CACHE(uid), JSON.stringify(p));
+  } catch { /* sem espaço ou modo privado */ }
+}
+export const forgetProfile = uid => { try { localStorage.removeItem(CACHE(uid)); } catch { /* */ } };
+
 export async function loadProfile(uid) {
   const s = await getDoc(doc(db, 'profiles', uid));
   state.profile = s.exists() ? s.data() : null;
+  remember(uid);
   return state.profile;
 }
 
@@ -31,13 +47,16 @@ export async function createProfile({ marca, slug, nome = '', artigo = 'a' }) {
   b.set(doc(db, 'slugs', slug), { uid });
   b.set(doc(db, 'profiles', uid), p);
   await b.commit();
-  return loadProfile(uid);
+  state.profile = { ...p, createdAt: new Date(), updatedAt: new Date() };
+  remember(uid);
+  return state.profile;
 }
 
 export async function saveProfile(patch) {
   const uid = auth.currentUser.uid;
   await updateDoc(doc(db, 'profiles', uid), { ...patch, updatedAt: serverTimestamp() });
   Object.assign(state.profile, patch);
+  remember(uid);
   notify();
 }
 
@@ -50,6 +69,7 @@ export async function changeSlug(slug) {
   b.delete(doc(db, 'slugs', old));
   await b.commit();
   state.profile.slug = slug;
+  remember(uid);
   notify();
 }
 

@@ -2,7 +2,7 @@
 import './app.css';
 import { onAuthStateChanged, signOut } from 'firebase/auth';
 import { auth, configured } from '../shared/firebase.js';
-import { state, loadProfile, watchFichas, stopWatching } from './data.js';
+import { state, loadProfile, cachedProfile, watchFichas, stopWatching } from './data.js';
 import { esc, $, initials } from '../shared/util.js';
 import { renderLogin, renderSignup, renderOnboarding } from './views/auth.js';
 import { renderHome } from './views/home.js';
@@ -100,9 +100,22 @@ if (!configured) {
     if (state.busy) return; // cadastro em andamento: a tela de cadastro cuida do resto
     state.user = u;
     if (u) {
+      if (/^#\/(entrar|criar-conta)?$/.test(location.hash) || !location.hash) history.replaceState(null, '', '#/inicio');
+      const cached = cachedProfile(u.uid);
+      if (cached) {
+        // Abre na hora com o que está no aparelho e confere com o servidor em seguida
+        state.profile = cached; watchFichas(u.uid); route();
+        const before = JSON.stringify(cached);
+        loadProfile(u.uid).then(p => {
+          const { createdAt, updatedAt, ...now } = p || {};
+          if (!p || JSON.stringify(now) !== before) route();
+        }).catch(e => console.error(e));
+        return;
+      }
+      root.innerHTML = '<div class="loading">Abrindo sua conta…</div>';
+      watchFichas(u.uid); // começa a buscar as fichas junto com o perfil
       try { await loadProfile(u.uid); } catch (e) { console.error(e); root.innerHTML = '<div class="loading">Não foi possível carregar sua conta. Verifique a internet e recarregue a página.</div>'; return; }
-      if (state.profile) watchFichas(u.uid);
-      if (/^#\/(entrar|criar-conta)?$/.test(location.hash) || !location.hash) location.replace('#/inicio');
+      if (!state.profile) stopWatching();
     } else stopWatching();
     route();
   });

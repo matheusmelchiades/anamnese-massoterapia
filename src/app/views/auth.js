@@ -25,10 +25,13 @@ const ERR = {
 const errMsg = e => (e?.code in ERR ? ERR[e.code] : 'Algo deu errado. Tente de novo.');
 const show = (el, msg, ok = false) => { el.hidden = !msg; el.className = `msg ${ok ? 'ok' : 'err'}`; el.textContent = msg; };
 
-async function google(msgEl) {
+async function google(msgEl, btn) {
   const p = new GoogleAuthProvider();
   p.setCustomParameters({ prompt: 'select_account' });
-  try { await signInWithPopup(auth, p); } catch (e) {
+  const label = btn?.innerHTML;
+  if (btn) { btn.disabled = true; btn.lastChild.textContent = 'Abrindo o Google…'; }
+  try { await signInWithPopup(auth, p); if (btn) btn.lastChild.textContent = 'Entrando…'; } catch (e) {
+    if (btn) { btn.disabled = false; btn.innerHTML = label; }
     if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return signInWithRedirect(auth, p);
     show(msgEl, errMsg(e));
   }
@@ -54,7 +57,7 @@ export function renderLogin(root) {
   </main>`;
   const msg = $('#msg');
   bindShow(root);
-  $('#g').onclick = () => google(msg);
+  $('#g').onclick = () => google(msg, $('#g'));
   $('#forgot').onclick = async () => {
     const em = $('#em').value.trim();
     if (!em) { show(msg, 'Digite seu e-mail acima e toque de novo em "Esqueci minha senha".'); $('#em').focus(); return; }
@@ -95,10 +98,10 @@ function bindSpace(prefix = '') {
   return { marca: () => m.value.trim(), slug: () => slugify(s.value) };
 }
 
-async function finishProfile(f, msg) {
+async function finishProfile(f, msg, checked = false) {
   const marca = f.marca(), slug = f.slug();
   if (!marca) { show(msg, 'Escreva o nome do seu espaço.'); return false; }
-  const st = await slugStatus(slug);
+  const st = checked ? 'livre' : await slugStatus(slug);
   if (st === 'invalido') { show(msg, 'O endereço precisa ter de 3 a 40 letras minúsculas, números ou hífen.'); return false; }
   if (st === 'ocupado') { show(msg, 'Esse endereço já existe. Escolha outro.'); return false; }
   await createProfile({ marca, slug });
@@ -131,7 +134,7 @@ export function renderSignup(root) {
   const msg = $('#msg');
   bindShow(root);
   const f = bindSpace();
-  $('#g').onclick = () => google(msg); // quem entra com Google completa o cadastro na tela seguinte
+  $('#g').onclick = () => google(msg, $('#g')); // quem entra com Google completa o cadastro na tela seguinte
   $('#sf').onsubmit = async e => {
     e.preventDefault();
     const em = $('#em').value.trim(), pw = $('#pw').value;
@@ -140,10 +143,17 @@ export function renderSignup(root) {
     if (pw.length < 8) return show(msg, 'A senha precisa ter pelo menos 8 caracteres.');
     if (!$('#tos').checked) return show(msg, 'Para continuar, aceite os termos e a política de privacidade.');
     const b = $('#go'); b.disabled = true; b.textContent = 'Criando...';
+    let checked = false;
+    // Confere o endereço antes de criar a conta (leitura pública, não precisa de login)
+    try {
+      const st = await slugStatus(f.slug());
+      if (st !== 'livre') { b.disabled = false; b.textContent = 'Criar minha conta'; return show(msg, st === 'ocupado' ? 'Esse endereço já existe. Escolha outro.' : 'O endereço precisa ter de 3 a 40 letras minúsculas, números ou hífen.'); }
+      checked = true;
+    } catch { /* confere de novo depois */ }
     state.busy = true;
     try {
       await createUserWithEmailAndPassword(auth, em, pw);
-      if (!(await finishProfile(f, msg))) { state.busy = false; state.user = auth.currentUser; b.disabled = false; b.textContent = 'Criar minha conta'; return rerender(); }
+      if (!(await finishProfile(f, msg, checked))) { state.busy = false; state.user = auth.currentUser; b.disabled = false; b.textContent = 'Criar minha conta'; return rerender(); }
       enter();
     } catch (err) {
       console.error(err);
