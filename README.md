@@ -61,6 +61,8 @@ O app fica em `https://<id-do-projeto>.web.app`. Se usar um domínio próprio, a
 
 Tudo cabe no plano gratuito (Spark).
 
+**Deploy automático:** a cada push na `main`, o GitHub Actions (`.github/workflows/deploy.yml`) testa as regras, gera o build e publica site + regras. Ele precisa do segredo `FIREBASE_SERVICE_ACCOUNT` no repositório (Settings > Secrets and variables > Actions), com o JSON de uma conta de serviço do projeto (Console do Firebase > Configurações do projeto > Contas de serviço > Gerar nova chave privada).
+
 ### 4. GitHub
 
 Crie um repositório **privado** vazio chamado `anamnese-massoterapia` e envie:

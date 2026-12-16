@@ -1,11 +1,10 @@
-// Cole aqui a configuração do seu app web do Firebase
-// (Console do Firebase > Configurações do projeto > Seus apps > Web > Configuração do SDK).
+// Configuração do app web do Firebase (Console > Configurações do projeto > Seus apps > Web).
 // Esses valores não são segredos: a segurança vem das regras em firestore.rules.
 export const firebaseConfig = {
-  apiKey: 'COLE_AQUI',
-  authDomain: 'SEU-PROJETO.firebaseapp.com',
-  projectId: 'SEU-PROJETO',
-  storageBucket: 'SEU-PROJETO.firebasestorage.app',
-  messagingSenderId: 'COLE_AQUI',
-  appId: 'COLE_AQUI',
+  apiKey: 'AIzaSyCpPGhjmsNLRpeX6I1teZpHx1tCOB6JcWA',
+  authDomain: 'anamnese-massoterapia.firebaseapp.com',
+  projectId: 'anamnese-massoterapia',
+  storageBucket: 'anamnese-massoterapia.firebasestorage.app',
+  messagingSenderId: '127642429473',
+  appId: '1:127642429473:web:eb839efd64c9db41215b60',
 };
