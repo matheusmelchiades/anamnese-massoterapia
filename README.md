@@ -2,6 +2,8 @@
 
 App web para massoterapeutas. O profissional cria a conta, personaliza a ficha de anamnese e compartilha um link (ou QR code). O cliente preenche no celular, sem precisar de login, e a ficha chega no painel do profissional.
 
+No ar em https://anamnese-massoterapia.web.app
+
 Feito com Vite (JavaScript puro), Firebase Authentication, Cloud Firestore (São Paulo) e Firebase Hosting.
 
 ## O que tem
