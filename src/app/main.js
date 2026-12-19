@@ -10,6 +10,7 @@ import { renderList } from './views/list.js';
 import { renderDetail } from './views/detail.js';
 import { renderCustom } from './views/custom.js';
 import { renderProfile } from './views/profile.js';
+import { track, page } from '../shared/analytics.js';
 
 const root = $('#root');
 
@@ -67,7 +68,7 @@ function shell(route, title) {
   ov.onclick = e => { if (e.target === ov) open(false); };
   ov.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
   ov.querySelectorAll('a').forEach(a => a.addEventListener('click', () => open(false)));
-  $('#logout').onclick = async () => { stopWatching(); await signOut(auth); location.hash = '#/entrar'; };
+  $('#logout').onclick = async () => { track('logout'); stopWatching(); await signOut(auth); location.hash = '#/entrar'; };
   return $('#view');
 }
 
@@ -76,10 +77,10 @@ function route() {
   cleanup?.(); cleanup = null; state.listeners.clear();
   const [r, arg] = (location.hash.replace(/^#\/?/, '') || '').split('/');
   if (!state.user) {
-    if (r === 'criar-conta') return renderSignup(root);
-    return renderLogin(root);
+    if (r === 'criar-conta') { page('Criar conta'); return renderSignup(root); }
+    page('Entrar'); return renderLogin(root);
   }
-  if (!state.profile) return renderOnboarding(root);
+  if (!state.profile) { page('Completar cadastro'); return renderOnboarding(root); }
   const views = {
     inicio: ['Início', renderHome], fichas: ['Fichas', renderList], ficha: ['Ficha', renderDetail],
     personalizar: ['Personalizar', renderCustom], perfil: ['Perfil', renderProfile],
@@ -87,6 +88,7 @@ function route() {
   const v = views[r];
   if (!v) { location.replace('#/inicio'); return; }
   const el = shell(r === 'ficha' ? 'fichas' : r, v[0]);
+  page(v[0]);
   cleanup = v[1](el, arg) || null;
   scrollTo(0, 0);
 }

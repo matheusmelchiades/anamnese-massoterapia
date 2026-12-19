@@ -6,6 +6,7 @@ import { formOf } from '../shared/questions.js';
 import { applyPalette } from '../shared/palettes.js';
 import { alertsOf } from '../shared/answers.js';
 import { esc, $, initials, waLink, digits } from '../shared/util.js';
+import { track, page } from '../shared/analytics.js';
 
 const root = $('#root');
 const slug = (location.pathname.match(/^\/f\/([^/?#]+)/)?.[1] || new URLSearchParams(location.search).get('s') || '').toLowerCase();
@@ -19,7 +20,7 @@ async function load() {
   if (!slug) return fail('Endereço incompleto. Confira o link que você recebeu.');
   try {
     const s = await getDoc(doc(db, 'slugs', slug));
-    if (!s.exists()) return fail('Não encontramos esta página. Confira o link que você recebeu.');
+    if (!s.exists()) { track('pagina_nao_encontrada'); return fail('Não encontramos esta página. Confira o link que você recebeu.'); }
     const uid = s.data().uid;
     const p = await getDoc(doc(db, 'profiles', uid));
     if (!p.exists()) return fail('Não encontramos esta página. Confira o link que você recebeu.');
@@ -37,6 +38,7 @@ async function load() {
 function renderPublic(p) {
   document.title = p.marca;
   document.body.className = 'pub';
+  page('Página do profissional');
   const tags = (p.especialidades || []).filter(Boolean);
   const wa = digits(p.whatsapp), ig = String(p.instagram || '').replace(/^@/, '');
   root.innerHTML = `
@@ -59,6 +61,7 @@ function renderPublic(p) {
 function renderForm(uid, p) {
   document.title = `Ficha de anamnese · ${p.marca}`;
   document.body.className = 'fm';
+  page('Ficha');
   const S = formOf(p).map(s => ({ ...s, q: s.q.filter(q => q.on !== false) })).filter(s => s.q.length);
   const QUEM = p.nome ? `${p.artigo || 'a'} ${p.nome}` : 'o(a) profissional';
   const N = S.length + 1;
@@ -124,7 +127,7 @@ function renderForm(uid, p) {
   dateEl?.addEventListener('input', () => { const d = dateEl.value.replace(/\D/g, '').slice(0, 8); dateEl.value = [d.slice(0, 2), d.slice(2, 4), d.slice(4)].filter(Boolean).join('/'); });
 
   const save = () => { try { const o = {}; for (const e of F.elements) { if (!e.name) continue; if (e.type === 'radio' || e.type === 'checkbox') { if (e.checked) (o[e.name] = o[e.name] || []).push(e.value); } else o[e.name] = e.value; } localStorage.setItem(KEY, JSON.stringify(o)); } catch { /* sem armazenamento */ } };
-  try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); for (const e of F.elements) { if (!(e.name in o)) continue; if (e.type === 'radio' || e.type === 'checkbox') e.checked = o[e.name].includes(e.value); else e.value = o[e.name]; } } catch { /* ignora */ }
+  try { const o = JSON.parse(localStorage.getItem(KEY) || '{}'); if (Object.keys(o).length) track('ficha_retomada'); for (const e of F.elements) { if (!(e.name in o)) continue; if (e.type === 'radio' || e.type === 'checkbox') e.checked = o[e.name].includes(e.value); else e.value = o[e.name]; } } catch { /* ignora */ }
   F.addEventListener('input', e => { e.target.closest('.q')?.classList.remove('bad'); sync(); save(); });
 
   const buildAnswers = () => S.map(s => ({
@@ -142,7 +145,12 @@ function renderForm(uid, p) {
   F.addEventListener('submit', async e => {
     e.preventDefault();
     if (sending) return;
-    if (step < N - 1) { if (!check(S[step].q.filter(q => q.r))) return; step++; show(1); return; }
+    if (step < N - 1) {
+      if (!check(S[step].q.filter(q => q.r))) return;
+      step++; show(1);
+      track(step === 1 ? 'ficha_iniciada' : 'ficha_etapa', { etapa: step + 1, total_etapas: N });
+      return;
+    }
     for (let i = 0; i < S.length; i++) if (S[i].q.some(q => q.r && !val(q.id))) { step = i; show(0); check(S[i].q.filter(q => q.r)); return; }
     if (!check([{ id: 'lgpd' }])) return;
     const answers = buildAnswers();
@@ -156,9 +164,11 @@ function renderForm(uid, p) {
         status: 'nova', createdAt: serverTimestamp(),
       });
       try { localStorage.removeItem(KEY); } catch { /* ignora */ }
+      track('ficha_enviada', { total_etapas: N });
       done(p, val('nome'), QUEM);
     } catch (err) {
       console.error(err);
+      track('ficha_erro_envio', { codigo: String(err?.code || 'desconhecido').slice(0, 40) });
       sending = false; nb.disabled = false; nb.textContent = 'Tentar enviar de novo';
       $('.nav').insertAdjacentHTML('beforebegin', '<div class="fail">Não conseguimos enviar agora. Verifique sua internet e toque em "Tentar enviar de novo". Suas respostas continuam salvas.</div>');
     }
@@ -173,6 +183,7 @@ function done(p, nome, QUEM) {
   const d = $('#done'); d.hidden = false;
   d.innerHTML = `<h2>${p.artigo === 'a' ? 'Muito obrigada!' : p.artigo === 'o' ? 'Muito obrigado!' : 'Tudo certo!'} 🌿</h2><p>Sua ficha chegou para ${esc(QUEM)}. Agora é só aguardar o contato para combinar sua sessão.</p>
     ${wa ? `<a class="btn wa" href="${esc(waLink(wa, `Olá! Acabei de enviar minha ficha de anamnese. ${nome ? '— ' + nome : ''}`))}" target="_blank" rel="noopener">Avisar pelo WhatsApp</a>` : ''}`;
+  d.querySelector('.wa')?.addEventListener('click', () => track('ficha_aviso_whatsapp'));
   document.body.classList.add('later');
   d.scrollIntoView({ block: 'start' });
 }

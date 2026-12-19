@@ -1,9 +1,10 @@
 // Entrar, criar conta e completar cadastro (quem entrou com Google pela primeira vez).
-import { GoogleAuthProvider, signInWithPopup, signInWithRedirect, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut } from 'firebase/auth';
+import { GoogleAuthProvider, getAdditionalUserInfo, signInWithPopup, signInWithRedirect, signInWithEmailAndPassword, createUserWithEmailAndPassword, sendPasswordResetEmail, signOut } from 'firebase/auth';
 import { auth } from '../../shared/firebase.js';
 import { state, createProfile, slugStatus, watchFichas } from '../data.js';
 import { ICON, rerender } from '../main.js';
 import { esc, $, slugify } from '../../shared/util.js';
+import { track } from '../../shared/analytics.js';
 
 const G = '<svg width="20" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M22 12.2c0-.7-.1-1.4-.2-2H12v3.8h5.6a4.8 4.8 0 0 1-2 3.1v2.6h3.3c1.9-1.8 3.1-4.4 3.1-7.5z"/><path fill="#34A853" d="M12 22c2.7 0 5-.9 6.7-2.4l-3.3-2.6c-.9.6-2 1-3.4 1-2.6 0-4.8-1.8-5.6-4.1H3v2.6A10 10 0 0 0 12 22z"/><path fill="#FBBC05" d="M6.4 13.9a6 6 0 0 1 0-3.8V7.5H3a10 10 0 0 0 0 9z"/><path fill="#EA4335" d="M12 6c1.5 0 2.8.5 3.8 1.5l2.9-2.9A10 10 0 0 0 3 7.5l3.4 2.6C7.2 7.8 9.4 6 12 6z"/></svg>';
 const MAIL = '<svg width="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>';
@@ -30,7 +31,7 @@ async function google(msgEl, btn) {
   p.setCustomParameters({ prompt: 'select_account' });
   const label = btn?.innerHTML;
   if (btn) { btn.disabled = true; btn.lastChild.textContent = 'Abrindo o Google…'; }
-  try { await signInWithPopup(auth, p); if (btn) btn.lastChild.textContent = 'Entrando…'; } catch (e) {
+  try { const r = await signInWithPopup(auth, p); track(getAdditionalUserInfo(r)?.isNewUser ? 'sign_up' : 'login', { method: 'google' }); if (btn) btn.lastChild.textContent = 'Entrando…'; } catch (e) {
     if (btn) { btn.disabled = false; btn.innerHTML = label; }
     if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return signInWithRedirect(auth, p);
     show(msgEl, errMsg(e));
@@ -68,7 +69,7 @@ export function renderLogin(root) {
     const em = $('#em').value.trim(), pw = $('#pw').value;
     if (!em || !pw) return show(msg, 'Preencha e-mail e senha.');
     const b = $('#go'); b.disabled = true; b.textContent = 'Entrando...';
-    try { await signInWithEmailAndPassword(auth, em, pw); } catch (err) { show(msg, errMsg(err)); b.disabled = false; b.textContent = 'Entrar'; }
+    try { await signInWithEmailAndPassword(auth, em, pw); track('login', { method: 'email' }); } catch (err) { show(msg, errMsg(err)); b.disabled = false; b.textContent = 'Entrar'; }
   };
 }
 
@@ -105,6 +106,7 @@ async function finishProfile(f, msg, checked = false) {
   if (st === 'invalido') { show(msg, 'O endereço precisa ter de 3 a 40 letras minúsculas, números ou hífen.'); return false; }
   if (st === 'ocupado') { show(msg, 'Esse endereço já existe. Escolha outro.'); return false; }
   await createProfile({ marca, slug });
+  track('perfil_criado');
   return true;
 }
 
@@ -153,6 +155,7 @@ export function renderSignup(root) {
     state.busy = true;
     try {
       await createUserWithEmailAndPassword(auth, em, pw);
+      track('sign_up', { method: 'email' });
       if (!(await finishProfile(f, msg, checked))) { state.busy = false; state.user = auth.currentUser; b.disabled = false; b.textContent = 'Criar minha conta'; return rerender(); }
       enter();
     } catch (err) {
