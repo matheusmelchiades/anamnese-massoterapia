@@ -4,6 +4,7 @@ import { toast, confirmDialog, publicUrl } from '../main.js';
 import { PALETTES, paletteOf } from '../../shared/palettes.js';
 import { formOf, DEFAULT_FORM, clone, typeLabel } from '../../shared/questions.js';
 import { esc, $ } from '../../shared/util.js';
+import { track } from '../../shared/analytics.js';
 
 const NEW_TYPES = [['sn', 'Sim / Não + "Qual?"'], ['ch', 'Uma escolha'], ['multi', 'Várias escolhas'], ['text', 'Texto curto'], ['area', 'Texto longo'], ['sc', 'Escala de 1 a 5']];
 const opts = s => s.split(/[,\n]/).map(x => x.trim()).filter(Boolean).slice(0, 12);
@@ -103,7 +104,7 @@ export function renderCustom(el) {
   };
   $('#save').onclick = async () => {
     const b = $('#save'); b.disabled = true; b.textContent = 'Salvando...';
-    try { await saveProfile({ palette: pal, form: clone(form) }); setDirty(false); toast('Ficha salva! Os próximos clientes já veem a nova versão.'); }
+    try { await saveProfile({ palette: pal, form: clone(form) }); track('ficha_personalizada'); setDirty(false); toast('Ficha salva! Os próximos clientes já veem a nova versão.'); }
     catch (e) { console.error(e); b.disabled = false; b.textContent = 'Salvar alterações'; toast('Não foi possível salvar. Tente de novo.'); }
   };
 

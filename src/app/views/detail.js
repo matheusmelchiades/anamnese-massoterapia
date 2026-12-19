@@ -3,6 +3,7 @@ import { state, updateFicha, removeFicha } from '../data.js';
 import { toast, confirmDialog } from '../main.js';
 import { esc, $, initials, when, age, waLink, phoneFmt, toDate } from '../../shared/util.js';
 import { summaryOf, BODY_SPOTS, regionKey } from '../../shared/answers.js';
+import { track } from '../../shared/analytics.js';
 
 const ST = [['nova', 'Nova'], ['agendada', 'Agendada'], ['atendida', 'Atendida'], ['arquivada', 'Arquivada']];
 
@@ -84,7 +85,7 @@ export function renderDetail(el, id) {
 
     el.querySelector('[role=toolbar]').onclick = async e => {
       const b = e.target.closest('[data-st]'); if (!b || b.dataset.st === (f.status || 'nova')) return;
-      try { await updateFicha(id, { status: b.dataset.st }); toast(`Marcada como ${b.textContent.toLowerCase()}`); } catch { toast('Não foi possível salvar. Tente de novo.'); }
+      try { await updateFicha(id, { status: b.dataset.st }); track('ficha_status', { status: b.dataset.st }); toast(`Marcada como ${b.textContent.toLowerCase()}`); } catch { toast('Não foi possível salvar. Tente de novo.'); }
     };
     const n = $('#notes'), sv = $('#sv');
     n.onfocus = () => { editing = true; };
@@ -95,10 +96,10 @@ export function renderDetail(el, id) {
       flush = async () => { flush = null; try { await updateFicha(id, { notas: v }); if (sv.isConnected) sv.textContent = 'Salvo'; } catch { if (sv.isConnected) sv.textContent = 'Não foi possível salvar.'; else toast('Não foi possível salvar as anotações.'); } };
       notesTimer = setTimeout(() => flush?.(), 700);
     };
-    $('#pdf').onclick = () => { el.querySelectorAll('details').forEach(d => { d.open = true; }); print(); };
+    $('#pdf').onclick = () => { track('ficha_pdf'); el.querySelectorAll('details').forEach(d => { d.open = true; }); print(); };
     $('#del').onclick = async () => {
       if (!(await confirmDialog({ title: 'Apagar esta ficha?', text: `Todas as respostas de ${f.nome} serão apagadas para sempre. Faça isso quando o cliente pedir a exclusão dos dados.`, ok: 'Apagar', danger: true }))) return;
-      try { await removeFicha(id); toast('Ficha apagada.'); location.hash = '#/fichas'; } catch { toast('Não foi possível apagar. Tente de novo.'); }
+      try { await removeFicha(id); track('ficha_apagada'); toast('Ficha apagada.'); location.hash = '#/fichas'; } catch { toast('Não foi possível apagar. Tente de novo.'); }
     };
   };
   state.listeners.add(draw); draw();

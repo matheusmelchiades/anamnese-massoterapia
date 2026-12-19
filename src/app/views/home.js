@@ -4,6 +4,7 @@ import { state } from '../data.js';
 import { publicUrl, toast } from '../main.js';
 import { esc, $, initials, when, toDate } from '../../shared/util.js';
 import { shortAlert } from '../../shared/answers.js';
+import { track } from '../../shared/analytics.js';
 
 const MES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
 
@@ -57,9 +58,10 @@ export function renderHome(el) {
     <h4>Chegaram agora</h4>
     <div class="card" id="recent"></div>`;
 
-  $('#cp').onclick = () => copy(url, 'Link copiado!');
-  $('#ig').onclick = () => copy(url, 'Link copiado! Cole na bio do Instagram ou num sticker de link nos Stories.');
-  $('#dlqr').onclick = () => downloadQr(url, p.slug);
+  $('#cp').onclick = () => { track('share', { method: 'copiar_link' }); copy(url, 'Link copiado!'); };
+  $('#ig').onclick = () => { track('share', { method: 'instagram' }); copy(url, 'Link copiado! Cole na bio do Instagram ou num sticker de link nos Stories.'); };
+  $('#dlqr').onclick = () => { track('share', { method: 'qrcode' }); downloadQr(url, p.slug); };
+  el.querySelector('.sbtn .wa').addEventListener('click', () => track('share', { method: 'whatsapp' }));
 
   const draw = () => {
     const F = state.fichas;
