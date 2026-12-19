@@ -74,6 +74,24 @@ git remote add origin git@github.com:<seu-usuario>/anamnese-massoterapia.git
 git push -u origin main
 ```
 
+## Analytics (Google Analytics pelo Firebase)
+
+O app mede só o **uso**: telas vistas, ficha iniciada, etapas, ficha enviada, erro no envio, login e cadastro, compartilhamento do link, mudança de status. **Nunca** envia respostas, nomes, telefones, e-mails nem ids de fichas (LGPD). O código fica em `src/shared/analytics.js`.
+
+Fica desligado até existir `measurementId` em `src/firebase-config.js`. Para ligar: Console do Firebase > Configurações do projeto > **Integrações > Google Analytics > Ativar**, depois copie o `measurementId` (começa com `G-`) do app web para `src/firebase-config.js`. No Google Analytics, em Administrador > Coleta e retenção de dados, deixe os Indicadores do Google desligados e a retenção em 2 meses.
+
+| Evento | Quando |
+| --- | --- |
+| `page_view` | cada tela (o id da ficha é cortado do endereço) |
+| `ficha_iniciada`, `ficha_etapa` (`etapa`, `total_etapas`) | cliente avança na ficha |
+| `ficha_retomada` | cliente volta e a ficha tinha rascunho salvo no aparelho |
+| `ficha_enviada`, `ficha_erro_envio` (`codigo`) | envio da ficha |
+| `ficha_aviso_whatsapp` | cliente toca em "Avisar pelo WhatsApp" |
+| `pagina_nao_encontrada` | link `/f/...` que não existe |
+| `login`, `sign_up` (`method`), `perfil_criado`, `logout` | conta do profissional |
+| `share` (`method`) | copiar link, Instagram, WhatsApp, QR code |
+| `ficha_status` (`status`), `ficha_pdf`, `ficha_apagada`, `ficha_personalizada` | ações do profissional |
+
 ## Por que Firebase Hosting e não Vercel
 
 O app é estático (sem servidor próprio) e já depende do Firebase para login e banco. Com o Hosting fica tudo num projeto só: um comando publica site e regras, o domínio `*.web.app` já vem autorizado no login, e não há outra conta para administrar. A Vercel funcionaria, mas só acrescentaria uma peça.
